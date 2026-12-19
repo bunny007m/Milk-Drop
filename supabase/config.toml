@@ -1,0 +1,5 @@
+project_id = "milkdrop"
+
+[functions.milkdrop]
+# Login and signup are public. The function verifies opaque sessions on all private operations.
+verify_jwt = false

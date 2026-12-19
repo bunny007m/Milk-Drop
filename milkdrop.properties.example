@@ -1,0 +1,3 @@
+# Copy to milkdrop.properties. Use your project's publishable client key.
+projectRef=YOUR_PROJECT_REF
+publishableKey=sb_publishable_YOUR_KEY

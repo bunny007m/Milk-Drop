@@ -1,0 +1,1639 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Milk Drop</title>
+<script>document.documentElement.dataset.mode=localStorage.getItem('milkdrop.theme')==='dark'?'dark':'light'</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#162849;font:15px system-ui}main,nav{max-width:800px;margin:auto;padding:18px}main{padding-bottom:110px}header,.row,nav,.date{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin:4px 0 26px}strong{font-size:22px;letter-spacing:-1px}svg{vertical-align:middle}button,select,input{font:inherit;border:1px solid #dae1ed;border-radius:12px;background:white;color:inherit;padding:11px;max-width:100%;min-width:0}button,select{cursor:pointer;font-weight:600}button:hover{filter:brightness(.95)}header select{max-width:45%;font-size:13px}h1,h2,p{margin:0}h1{font-size:27px;letter-spacing:-1px}h2{font-size:18px;letter-spacing:-.5px}small,p{color:#60708b;font-size:13px;line-height:1.55}section,dialog{background:white;border:1px solid #e1e7ef;border-radius:20px;margin:15px 0;padding:18px;box-shadow:0 3px 6px #172a5404}dialog{margin:auto;width:min(92%,420px);color:inherit}dialog::backdrop{background:#10234677}dialog p,dialog input,dialog select,section>p{margin:10px 0}dialog input,dialog select,.wide{width:100%}.primary{background:#234fd7;color:white;border:none;padding:13px 18px}.hero{background:linear-gradient(120deg,#d2e4ff,#eef8ff);position:relative;overflow:hidden;padding:22px;border:none}.hero svg{position:absolute;right:0;bottom:0;width:65%;max-width:395px}.hero div{position:relative}.num{font-size:46px;letter-spacing:-2px;margin:4px 0 14px;font-weight:720}.num span{font-size:23px}.stats{display:flex;padding:17px 0}.stats div{flex:1;text-align:center;border-right:1px solid #e4e8ef}.stats div:last-child{border:none}.stats b{display:block;font-size:21px}.line{padding:15px 0;border-bottom:1px solid #edf0f5}.line:last-child{border:0;padding-bottom:0}.avatar{display:grid;place-items:center;background:#e4ecff;color:#315cba;width:40px;height:40px;border-radius:50%;font-weight:650}.line:nth-child(odd) .avatar{background:#fce9da;color:#9e5736}.grow{flex:1}.tag{font-size:12px;background:#def6eb;color:#157654;padding:5px 9px;border-radius:9px}.warn{background:#fff0d9;color:#98470c;padding:10px;border-radius:10px}.date{margin-top:14px}.date input{flex:1;text-align:center;font-weight:600}.date button{width:44px}nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #dee4ee;padding:8px 10px 14px}nav button{flex:1;border:0;color:#77849b;font-size:12px;padding:6px}nav svg{display:block;margin:0 auto 4px}.active{color:#234fd7;background:#edf3ff}#msg{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#162849;color:white;border-radius:12px;padding:14px;width:max-content;max-width:90%}#msg:empty{display:none}label{display:block;font-size:14px;margin-top:12px}button:disabled{opacity:.45} @media(max-width:480px){main{padding:15px 13px 105px}section{padding:14px}.row{gap:7px}.line{font-size:14px}.hero svg{right:-6%;width:72%}.avatar{width:34px;height:34px}small{font-size:12px}}
+h1{display:inline-block;max-width:calc(100% - 98px);vertical-align:middle}
+.language{float:right;font-size:13px;color:#234fd7;padding:9px 12px}
+:lang(ml){letter-spacing:normal}
+html[lang=ml] body{font-family:"Noto Sans Malayalam",system-ui;font-size:14px;line-height:1.65}
+html[lang=ml] h1{font-size:21px}
+html[lang=ml] h2{font-size:16px}
+html[lang=ml] nav{gap:2px;padding-inline:4px}
+html[lang=ml] nav button{padding-inline:1px;font-size:11px}
+html[lang=ml] .line b:last-of-type{white-space:nowrap}
+html[lang=ml] .grow{min-width:0;overflow-wrap:anywhere}
+html[lang=ml] .line .grow b{white-space:normal}
+html[lang=ml] button{margin-block:2px}
+html[lang=ml] .hero button{font-size:13px;padding:12px}
+html[lang=ml] .date{gap:4px}
+html[lang=ml] .date button{width:auto}
+main>section,main>.date{clear:both}
+.personal{overflow-wrap:anywhere;color:#253f65;font-size:15px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}
+.actions a{text-decoration:none;display:inline-block;color:#1744b1;font-weight:600;background:#eaf1ff;padding:11px 15px;border-radius:12px}
+textarea{width:100%;font:inherit;border:1px solid #dae1ed;border-radius:12px;padding:10px;display:block;margin-top:8px}
+nav{gap:1px;padding-inline:3px}
+nav button{padding-inline:1px;min-width:0}
+html[lang=ml] nav button{font-size:clamp(9px,2.62vw,11px)}
+#user,#pw{width:100%}
+dialog{overflow-wrap:anywhere}
+#details label,#details p,#details input{margin:6px 0}
+#pinStatus{color:#934200}
+.auth{clear:both;max-width:440px;margin:26px auto}
+.authTabs{display:flex;gap:6px;margin-bottom:22px}
+.authTabs button{flex:1}
+.auth input:not([type=checkbox]){width:100%;margin:6px 0}
+.auth input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+#authError{color:#a13418;margin:12px 0}
+.auth .tag{margin-bottom:16px}
+.story{padding:10px 0;border-bottom:1px solid #edf0f5}
+.story h2.personal{font-size:17px;margin:5px 0}
+.story p.personal{white-space:pre-wrap;margin:0;line-height:1.7}
+.bulletin{border-left:4px solid #2455da}
+.bulletin .story{border:0;padding-bottom:0}
+.bulletin .story p,.bulletin .story h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bulletin .row button{color:#2455da;font-size:13px}
+#editor input[type=checkbox]{width:auto}
+#newsError{color:#943b00}
+:root{--paper:#f8f6ee;--panel:#fffef9;--ink:#173d35;--muted:#586e65;--line:#dee5d9;--accent:#0d654f;--action:#0c624e;--on:#fffdf4;--tint:#dfefe4;--sky:#c6e8e6;--haze:#fff0c6;--bird:#34625b;--shadow:0 6px 20px #283e2810;--field:#fffefb;--error:#a03b26;color-scheme:light}
+:root[data-mode=dark]{--paper:#101e1c;--panel:#1a2e2b;--field:#142522;--ink:#fff8e9;--muted:#b6cac1;--line:#324b43;--accent:#93e5bd;--action:#9de3bf;--on:#10382c;--tint:#244a3d;--sky:#182e4b;--haze:#39576b;--bird:#95b9d0;--shadow:0 8px 24px #0002;--error:#ffac91;color-scheme:dark}
+body{background:var(--paper);color:var(--ink)}
+body,button,select,input,textarea{accent-color:var(--accent);-webkit-tap-highlight-color:transparent}
+main{max-width:760px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:calc(125px + env(safe-area-inset-bottom))}
+header{margin:0 0 22px;gap:7px}header strong{margin-right:auto;white-space:nowrap;color:var(--accent);font-size:clamp(18px,5vw,24px);font-weight:800}
+header strong,.login .brandTitle{display:inline-flex;align-items:center;gap:.27em;white-space:nowrap}
+.brandDrop{width:1.04em;height:1.3em;flex:none;color:var(--accent)}
+.authBar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+main.login .authBar .brandTitle{margin:0 auto 0 0;max-width:none;font-size:clamp(20px,6.7vw,28px);letter-spacing:-.04em}
+.authBar .language{margin:0}
+@media(max-width:355px){.authBar .language{padding:9px;font-size:12px}}
+header button,.language{font-size:13px;padding:10px 12px;border-radius:22px;color:var(--accent)}
+header select{max-width:34%}.theme{display:grid;place-items:center;width:42px;height:42px;padding:0;flex:none}
+.theme svg{width:21px;height:21px;transition:transform .5s cubic-bezier(.2,1.6,.4,1)}.theme:hover svg{transform:rotate(22deg)}
+h1{line-height:1.4}h1:lang(en),.num{letter-spacing:-.04em}main>small{color:var(--accent);font-weight:600}
+small,p{color:var(--muted)}.story h2.personal,.personal{color:var(--ink)}
+section,dialog,nav{background:var(--panel);box-shadow:var(--shadow);border:1px solid var(--line);border-radius:23px}
+button,input,select,textarea{border-color:var(--line);background:var(--field);border-radius:14px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button,.actions a{transition:transform .25s cubic-bezier(.2,.95,.28,1.6),background-color .25s,color .25s,box-shadow .25s;touch-action:manipulation}
+@media(hover:hover){button:hover,.actions a:hover{transform:translateY(-2px);box-shadow:var(--shadow);filter:brightness(.98)}}
+button:active,.actions a:active{transform:scale(.93);transition-duration:.08s}
+.primary{background:var(--action);color:var(--on);box-shadow:0 4px 10px #1229181f}
+.active,.actions a,.tag,.avatar,.authTabs .active{background:var(--tint);color:var(--accent)}
+.bulletin{border-left:4px solid var(--accent)}.bulletin .row button,.stats b{color:var(--accent)}
+.stats div,.story,.line{border-color:var(--line)}
+#authError,#newsError,#pinStatus{color:var(--error)}
+[data-mode=dark] .line:nth-child(odd) .avatar,[data-mode=dark] .warn{background:#533929;color:#ffd9ae}
+.hero,.welcome{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(var(--sky),var(--haze));height:clamp(192px,61vw,270px);border:0}
+.hero{padding:clamp(16px,5vw,32px);display:flex;align-items:flex-start;color:#133e34}
+.hero svg.pasture,.welcome svg.pasture{position:absolute;bottom:0;right:0;height:100%;width:100%;max-width:none;pointer-events:none}
+.hero .primary{font-size:14px;border-radius:40px;padding:12px 16px}
+.hero .num{margin:2px 0 9px;line-height:1.2;max-width:47vw;font-variant-numeric:tabular-nums;font-size:clamp(39px,11vw,56px)}
+.hero>div{max-width:54%}
+[data-mode=dark] .hero{color:#fff8df}
+[data-mode=dark] .daylight,.nightlight{display:none}
+[data-mode=dark] .nightlight{display:block}
+[data-mode=dark] .clouds{opacity:.12}
+[data-mode=dark] .terrain{filter:brightness(.76) saturate(.83)}
+.clouds{animation:drift 16s ease-in-out infinite alternate;opacity:.85}
+.cowHead{transform-origin:22px 34px;animation:graze 9s ease-in-out infinite}
+.calfHead{transform-origin:20px 31px;animation:curious 6s ease-in-out infinite}
+.ears{transform-origin:14px 22px;animation:flick 5.2s ease-in-out infinite}
+.blink{transform-origin:13px 25px;animation:blink 4.6s ease-in-out infinite}
+.tail{transform-origin:111px 28px;animation:swish 4.7s ease-in-out infinite}
+.nightlight{animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.7}}
+@keyframes swish{0%,40%,82%,100%{transform:rotate(0)}54%,70%{transform:rotate(-24deg)}62%{transform:rotate(6deg)}}
+@keyframes blink{0%,40%,44%,100%{transform:scaleY(1)}42%{transform:scaleY(.08)}}
+@keyframes flick{0%,60%,73%,100%{transform:rotate(0)}64%{transform:rotate(8deg)}68%{transform:rotate(-5deg)}}
+@keyframes graze{0%,15%,85%,100%{transform:rotate(-4deg)}42%,72%{transform:translate(-10px,22px) rotate(-32deg)}55%{transform:translate(-11px,19px) rotate(-29deg)}}
+@keyframes curious{0%,100%{transform:rotate(4deg)}50%{transform:translateY(-3px) rotate(-12deg)}}
+@keyframes drift{to{transform:translateX(-26px)}}
+@media(min-width:475px){.hero svg.pasture{mask-image:linear-gradient(to left,black 350px,transparent 437px)}}
+.auth{overflow:hidden;padding:0 21px 22px}.auth .welcome{height:clamp(160px,50vw,217px);margin:0 -21px 16px;border-radius:0}
+.authTabs{background:var(--paper);padding:4px;border-radius:18px;margin-bottom:15px}
+.authTabs button{background:transparent;border:0}.authTabs button.active{background:var(--tint)}
+.auth h2{font-size:22px}.auth label{font-weight:560}.auth input{font-weight:400}
+main.login{max-width:480px}.login h1{color:var(--accent);font-weight:820}
+nav{bottom:max(10px,env(safe-area-inset-bottom));width:calc(100% - 20px);max-width:720px;gap:2px;padding:6px;z-index:4;box-shadow:0 10px 38px #0b271d22;backdrop-filter:blur(20px);background:color-mix(in srgb,var(--panel) 94%,transparent)}
+nav button{background:none;color:var(--muted);padding:9px 0;font-size:11px;border-radius:17px;position:relative}
+nav button.active{background:transparent;color:var(--accent)}
+nav button.active:before{content:'';position:absolute;inset:0;border-radius:17px;background:var(--tint);z-index:-1}
+nav svg{width:23px;height:23px;margin-bottom:5px}
+nav button.active svg{stroke-width:2.2}
+#msg{z-index:5;background:var(--ink);color:var(--panel)}
+dialog::backdrop{background:#071f1a80;backdrop-filter:blur(5px)}
+dialog[open]{animation:openSheet .33s cubic-bezier(.2,.85,.25,1.08)}
+dialog[open]::backdrop{animation:fade .25s both}
+#msg:not(:empty){animation:fade .2s both}
+@keyframes openSheet{from{opacity:0;transform:translateY(26px) scale(.965)}}
+@keyframes fade{from{opacity:0}}
+@media(max-width:395px){html[lang=ml] .hero button{font-size:11px;padding:10px}.hero .num{margin-bottom:6px}.hero .primary{padding:10px 13px}header button{padding:9px}html[lang=ml] nav{padding:5px}}
+@media(max-width:355px){.hero{height:180px}header strong{font-size:17px}header{gap:5px}header button{font-size:11px}.theme{width:36px;height:36px}.hero .num{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+html[lang=ml] nav button{font-size:clamp(10px,2.75vw,12px)}
+html[lang=ml] nav button:last-child{flex:1.3}
+html[lang=ml] nav button:nth-last-child(2){flex:.82}
+html[lang=ml] nav{gap:4px}
+html[lang=ml] .stats small{display:block;padding:0 3px;overflow-wrap:anywhere}
+html[lang=ml] .stats>div:first-child{flex:1.3}
+html[lang=ml] .stats>div:last-child{flex:1.15}
+@media(max-width:355px){html[lang=ml] h1{font-size:18px}html[lang=ml] .stats small{font-size:11px}html[lang=ml] .hero>div>b{font-size:12px}}
+main[data-page="Contacts"] section{border-top:3px solid var(--tint)}
+main[data-page="Billing"] section:first-of-type{background:linear-gradient(135deg,var(--panel) 55%,var(--tint))}
+main[data-page="Billing"] .num{color:var(--accent)}
+main[data-page="Bookings"] .line{border-left:2px solid var(--tint);padding-left:16px;position:relative}
+main[data-page="Bookings"] .line:before{content:'';width:8px;height:8px;position:absolute;left:-5px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 4px var(--tint)}
+.tapPulse{pointer-events:none;position:fixed;border-radius:50%;height:46px;width:46px;border:2px solid var(--accent);z-index:30}
+.hero,.welcome{background-size:100% 138%;animation:skyLight 11s ease-in-out infinite alternate}
+@keyframes skyLight{to{background-position:0 100%}}
+.sunDance{animation:bobSun 5s ease-in-out infinite alternate}
+@keyframes bobSun{from{transform:translate(-2px,-4px)}to{transform:translate(3px,6px)}}
+.sunbeams{transform-origin:317px 65px;animation:turn 28s linear infinite}
+.sunEyes{transform-origin:317px 62px;animation:blink 3.7s infinite}
+.millBlades{transform-origin:0 0;animation:turn 7s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.flight{animation:flyAround 10s ease-in-out infinite}
+@keyframes flyAround{0%,100%{transform:translate(-25px,10px)}28%{transform:translate(6px,-5px)}48%{transform:translate(32px,3px) scale(1,1)}50%{transform:translate(34px,4px) scale(-1,1)}80%{transform:translate(-6px,17px) scale(-1,1)}97%{transform:translate(-25px,11px) scale(-1,1)}}
+.wing,.wingBack{animation:flap .68s ease-in-out infinite alternate;transform-origin:0 0}
+.wingBack{animation-delay:-.15s}.secondBird .wing,.secondBird .wingBack{animation-duration:.52s}
+@keyframes flap{from{transform:scaleY(1) rotate(-10deg)}to{transform:scaleY(-.68) rotate(13deg)}}
+[data-mode=dark] .flight{filter:drop-shadow(0 0 1px #cbebff)}
+.farmTree,.flower{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3s ease-in-out infinite alternate}
+.flower{animation-duration:1.45s}
+@keyframes sway{from{transform:skewX(-4deg)}to{transform:skewX(6deg)}}
+.barnLamp{animation:glowPane 3s ease-in-out alternate infinite}
+@keyframes glowPane{from{fill:#ffdf8e}to{fill:#fffae5;filter:drop-shadow(0 0 5px #ffd562)}}
+.barnFlag{transform-origin:0 0;animation:waveFlag 1.1s ease-in-out alternate infinite}
+@keyframes waveFlag{to{transform:scaleX(.75) skewY(-10deg)}}
+.baby .blink{animation-delay:-2.3s}.baby .tail{animation-duration:3.3s}
+.baby .ears{animation-delay:-1.7s}
+.collarBell{transform-origin:28px 54px;animation:ringBell 2s ease-in-out infinite}
+@keyframes ringBell{20%,65%{transform:rotate(-14deg)}45%,85%{transform:rotate(15deg)}}
+.dairy{pointer-events:none;max-width:375px;margin:16px auto 0;position:relative;clear:both}
+.milkArt{width:100%;display:block;overflow:visible}
+#liquid{will-change:transform}
+.foam{animation:waveMilk 1.7s linear infinite}
+@keyframes waveMilk{to{transform:translateX(44px)}}
+.splatter{animation:droplets .72s ease-out infinite}
+@keyframes droplets{0%{opacity:0;transform:translateY(12px)}40%{opacity:1}to{opacity:0;transform:translateY(-9px)}}
+.bubbles{animation:twinkle 1.1s ease-in-out infinite alternate}
+#shine{transform-origin:185px 120px;animation:sparkle 1.4s ease-in-out infinite alternate}
+@keyframes sparkle{to{transform:scale(1.13)}}
+.dairyBadge{position:fixed;z-index:7;width:72px;height:72px;pointer-events:none;filter:drop-shadow(0 6px 10px #1a342531)}
+.dairyBadge svg{width:100%;height:100%;overflow:visible}
+.mascot{transform-origin:36px 36px}
+.checkMark{stroke-dasharray:36;animation:checkmark .43s .24s backwards}
+@keyframes checkmark{from{stroke-dashoffset:36}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.auth .welcome{height:auto;aspect-ratio:420/260}
+.dairy{padding-bottom:36px}
+main.login{padding-bottom:40px}
+main.login .dairy{padding-bottom:42px}
+@keyframes dropBurst{from{opacity:0;transform:translate(0,0) scale(.1)}30%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--a)) scale(.6)}}
+.tapPulse{border:0}
+.tapPulse i{position:absolute;left:19px;top:18px;width:8px;height:11px;border-radius:70% 30% 55% 45%;background:#fefdf4;box-shadow:0 0 0 1px #5da6a6;animation:dropBurst .42s ease-out both}
+.planBar{padding:14px 16px;background:linear-gradient(125deg,var(--panel),var(--tint))}
+.planBar button{background:var(--panel);font-size:13px}
+.planCard{margin:10px 0;border-radius:17px;padding:14px}
+.planCard .row b{font-size:21px;white-space:nowrap;color:var(--accent)}
+.planCard p{margin:7px 0 10px}
+.planCard button{padding:10px;font-size:14px}
+.planCard.chosen{border:2px solid var(--action);background:var(--tint)}
+.testNote{padding:12px 14px;background:var(--tint);color:var(--ink);border-radius:14px;font-size:14px;line-height:1.55;margin:12px 0}
+.testNote b,.testNote a{color:var(--accent)}
+.testNote a{display:block;font-weight:700;padding:7px 0}
+.testNote small{display:block}
+.planCard button[aria-busy=true]{opacity:.7;cursor:wait}
+.weekly{display:flex;align-items:end;gap:3px;margin:18px 0 24px}
+.weekly div{flex:1;min-width:0;text-align:center;font-size:11px}
+.weekly small{font-size:10px}
+.weekly i{display:block;background:var(--action);border-radius:7px 7px 3px 3px;margin:5px auto;width:62%;transform-origin:bottom;animation:growBar .62s ease-out}
+@keyframes growBar{from{transform:scaleY(0)}}
+.chatbar{clear:both;padding-top:12px}.chatbar b:not(:empty){background:var(--action);color:var(--on);padding:3px 8px;border-radius:15px}
+.chatname{margin-top:10px;text-align:left}.chatname small{color:var(--accent);white-space:nowrap}
+#messages{height:min(46dvh,410px);overflow:auto;overscroll-behavior:contain;margin:12px 0;padding:4px}
+.bubble{width:fit-content;max-width:86%;background:var(--paper);border:1px solid var(--line);margin:8px 0;border-radius:16px 16px 16px 3px;padding:10px 13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.mine{margin-left:auto;background:var(--tint);border-radius:16px 16px 3px 16px}
+.bubble small{font-size:10px}#messageForm textarea{margin:0;resize:none}#messageForm{padding-bottom:2px}
+.newsTools{display:grid;gap:9px;margin-top:18px}
+html[lang=ml] nav{gap:0;padding-inline:2px}html[lang=ml] nav button{font-size:clamp(9px,2.55vw,11px)}
+html[lang=ml] nav button:last-child{flex:1.48}html[lang=ml] nav button:nth-child(2){flex:1.16}
+nav button{font-size:clamp(10px,2.7vw,12px)}
+#messageForm button{white-space:nowrap;flex-shrink:0;padding-inline:14px}
+#messageForm textarea{min-width:0}
+html[lang=ml] nav button:nth-child(3){flex:1.38}
+html[lang=ml] nav button:first-child,html[lang=ml] nav button:nth-last-child(3){flex:.79}
+@media(max-width:345px){html[lang=ml] nav button{font-size:8.6px}}
+#groupCode,#inviteCode{font:700 20px monospace;letter-spacing:2px;text-transform:uppercase}
+#videoScan{width:100%;max-height:220px}
+.invite{text-align:center;margin-top:12px}
+.invite img{display:block;width:195px;max-width:90%;margin:10px auto;border-radius:16px}
+.invite .actions{justify-content:center}
+.groupBanner{padding:12px 14px;margin:14px 0 0;clear:both}
+.groupBanner button{font-size:13px;padding:9px 11px}
+.groupBtns{margin-top:8px}
+.groupBtns button{flex:1}
+#groupError{color:var(--error)}
+.chatname .personal{display:block;max-width:90%}
+.types{margin-top:10px}.types button{font-size:14px}.types .active{box-shadow:0 0 0 1px var(--accent) inset}.groupBanner button{overflow-wrap:anywhere}
+#joinForm input{width:100%;margin:8px 0}
+#joinError{margin:8px 0;color:var(--error)}
+.removeCustomer{color:#a33c29;border-color:#efc9c1;background:transparent;font-size:12px;padding:8px 10px}
+.goatHead{transform-origin:22px 35px;animation:goatPeek 5.4s ease-in-out infinite}
+.buffaloHead{transform-origin:28px 44px;animation:buffaloNod 7s ease-in-out infinite}
+.goat .blink{animation-delay:-2s}.buffalo .blink{animation-delay:-3s}
+.buffalo .ears{animation-delay:-2.2s}.goat .ears{animation-duration:3.3s}
+.kidTail{transform-origin:104px 36px;animation:flick 1.8s infinite}
+.beard{transform-origin:16px 40px;animation:goatBeard 1.7s ease-in-out alternate infinite}
+@keyframes goatBeard{to{transform:rotate(13deg)}}
+@keyframes goatPeek{0%,50%,100%{transform:rotate(-4deg)}23%,37%{transform:translateY(-6px) rotate(12deg)}74%,81%{transform:translate(-4px,9px) rotate(-13deg)}}
+@keyframes buffaloNod{0%,26%,100%{transform:rotate(4deg)}46%,63%{transform:translate(-3px,13px) rotate(-11deg)}78%{transform:rotate(7deg)}}
+.milkSelect{padding:14px}.milkSelect h2{font-size:16px;margin:0}.milkSelect .row{margin-bottom:10px}
+.milkSelect .row button{font-size:13px;padding:9px 12px;color:var(--accent)}
+.milkGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(83px,30%),1fr));gap:6px}
+.milkGrid button{display:grid;justify-items:center;align-content:center;padding:9px 2px;gap:3px;font-size:13px;line-height:1.45;min-height:76px}
+.milkGrid button[aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.milkGrid svg,.milkOption svg{width:46px;height:37px;overflow:visible;transition:transform .32s cubic-bezier(.25,1.8,.5,1)}
+.milkGrid button[aria-pressed=true] svg{transform:translateY(-2px) scale(1.1)}
+.milkOption{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:15px;cursor:pointer;margin-bottom:10px}
+.milkOption:has(input:checked){background:var(--tint);border-color:var(--accent)}
+.milkOption input{margin-left:auto;width:20px;height:20px}
+.milkSelect small{display:block;margin-top:10px}
+.milkGrid button{position:relative}
+.milkGrid .amountTag{font-size:11px;font-weight:650;color:var(--accent)}
+.milkGrid button span{overflow-wrap:anywhere}
+.milkGrid svg .blink,.milkGrid svg .ears,.milkGrid svg .beard{animation:none}
+.milkGrid button[aria-pressed=true] .ears{animation:flick 3.7s infinite}
+.milkGrid button[aria-pressed=true] .blink{animation:blink 4s infinite}
+[data-mode=dark] .milkGrid button:not([aria-pressed=true]) svg{filter:drop-shadow(0 0 2px #b4cbb588)}
+[data-mode=dark] .removeCustomer{color:#ffbcaa;border-color:#985448}
+:lang(ml) .milkGrid button{font-size:clamp(10px,3vw,13px)}
+:lang(ml) header{flex-wrap:wrap}
+:lang(ml) header button:last-child{font-size:12px;padding-inline:7px}
+:lang(ml) header .soundToggle{width:34px;height:34px}
+:lang(ml) header .theme{width:35px;height:35px}
+:lang(ml) header strong{font-size:clamp(15px,4.4vw,22px)}
+@media(max-width:350px){:lang(ml) header{gap:4px}:lang(ml) header button:last-child{font-size:11px}}
+
+@media(max-width:370px){.milkGrid button{font-size:12px}.milkSelect{padding:12px 9px}}
+
+.soundToggle{color:var(--accent);display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border-radius:50%}
+.soundToggle svg{width:19px;height:19px}
+.soundToggle[aria-pressed=false]{color:var(--muted)}
+@media(max-width:389px){.authBar{gap:5px}.authBar .brandTitle{font-size:21px!important}.authBar .language{padding:8px;font-size:12px}.authBar button:not(.language),header .soundToggle{width:35px;height:35px}}
+@media(max-width:340px){.authBar .brandTitle{font-size:18px!important}.authBar .language{font-size:11px;padding:7px}header strong{font-size:16px}header button{padding:8px 7px}}
+.hero>div{position:relative;z-index:1}
+.milkOrder{display:flex;align-items:center;gap:9px;margin:10px 0;font-size:17px;color:var(--accent)}
+.milkOrder svg{width:48px;height:39px}
+.welcome .baby{display:inline}.hero .baby{display:none}
+
+.adminSpace{clear:both;padding:14px;display:grid;gap:12px;margin:12px 0 16px}
+.adminSpace .row{justify-content:space-between}
+.adminSpace .row button{min-height:36px;padding:8px 12px;font-size:13px}
+.adminSpace select{box-sizing:border-box;min-width:0;width:100%;margin:0}
+.adminSpace p{margin:0;color:var(--muted)}
+.adminTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;border-radius:18px;background:var(--paper);gap:4px}
+.adminTabs button{display:flex;gap:6px;align-items:center;justify-content:center;min-width:0;padding:12px 3px;background:transparent;color:var(--ink);border:0;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.adminTabs button[aria-pressed=true]{background:var(--action);color:var(--on);box-shadow:0 4px 10px #114a3326}
+.adminTabs svg{flex-shrink:0}
+@media(max-width:390px){.adminTabs button{flex-direction:column;font-size:13px}}
+.adminSpace>*{min-width:0}
+</style>
+<main id="root"></main><dialog id="box"></dialog><div id="msg"></div>
+<script>
+let S={},page='Today',timer
+const $=id=>document.getElementById(id),money=n=>'₹'+n,esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),nameOf=k=>esc(S.people[k]),shift=(d,n)=>new Date(Date.parse(d)+86400000*n).toISOString().slice(0,10)
+let sounds=localStorage.getItem('milkdrop.sounds')!=='off',audioCtx
+const tunes={Today:[392,523],Bookings:[440,659,880],Billing:[784,988,1175],News:[587,880,740],Contacts:[660,523,660],Policy:[523,392],cow:[330,392],goat:[740,988],buffalo:[262,330],message:[880,1047],update:[659,784,988],paid:[523,659,784,1047],tap:[620],send:[740,880]}
+function audioReady(){
+ if(!sounds||document.hidden)return
+ try{
+  if(!audioCtx)audioCtx=new AudioContext()
+  if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{})
+ }catch{}
+}
+function playTone(type){
+ if(!sounds||document.hidden||!tunes[type])return
+ audioReady()
+ if(!audioCtx)return
+ try{
+  const t=audioCtx.currentTime
+  tunes[type].forEach((hz,i)=>{
+   const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),start=t+i*.066
+   const end=start+(type==='tap'?.07:.22)
+   osc.type=['buffalo','Today','cow'].includes(type)?'triangle':'sine'
+   osc.frequency.setValueAtTime(hz*.94,start)
+   osc.frequency.exponentialRampToValueAtTime(hz,start+.025)
+   gain.gain.setValueAtTime(0,start)
+   gain.gain.linearRampToValueAtTime(type==='tap'?.018:.058,start+.012)
+   gain.gain.exponentialRampToValueAtTime(.0001,end)
+   osc.connect(gain);gain.connect(audioCtx.destination)
+   osc.start(start);osc.stop(end+.01)
+  })
+ }catch{}
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button')
+ if(!btn||btn.closest('nav')||btn.matches('.soundToggle,[data-milk]'))return
+ playTone(btn.closest('#messageForm')?'send':'tap')
+},true)
+function soundButton(){
+ const b=document.createElement('button')
+ b.type='button';b.className='soundToggle'
+ function paint(){
+  b.setAttribute('aria-pressed',String(sounds))
+  b.title=sounds?langText('Mute sounds','ശബ്ദം ഓഫ് ചെയ്യുക'):langText('Enable sounds','ശബ്ദം ഓണാക്കുക')
+  b.setAttribute('aria-label',b.title)
+  b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/>${sounds?'<path d="M16 8q4 4 0 8M19 5q7 7 0 14"/>':'<path d="M16 10l5 5m0-5-5 5"/>'}</svg>`
+ }
+ b.onclick=()=>{sounds=!sounds;localStorage.setItem('milkdrop.sounds',sounds?'on':'off');paint();if(sounds)playTone('Today')}
+ paint();return b
+}
+function notifyChanges(next){
+ if(!S.today||next.areaId!==S.areaId||next.role!==S.role)return
+ if((next.peers||[]).some(p=>p.unread>(S.peers?.find(old=>old.id===p.id)?.unread||0)))playTone('message')
+ else if((next.news||[]).some(item=>!(S.news||[]).some(old=>old.id===item.id)))playTone('update')
+}
+
+function toast(t){$('msg').textContent=tr(t);clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',5000)}
+const bundledApp=location.origin==='https://appassets.androidplatform.net'
+const requests=new Map()
+let serialNumber=0
+if(bundledApp&&window.MilkDropAndroid){
+ window.MilkDropAndroid.onmessage=event=>{
+  const {id,result}=JSON.parse(event.data)
+  requests.get(id)?.(result)
+ }
+}
+function androidApi(body){
+ if(!window.MilkDropAndroid)throw Error('Please update Android System WebView.')
+ return new Promise((resolve,reject)=>{
+  const id=++serialNumber
+  const timeout=setTimeout(()=>{requests.delete(id);reject(Error('Check your internet connection and retry.'))},50000)
+  requests.set(id,result=>{clearTimeout(timeout);requests.delete(id);resolve(result)})
+  window.MilkDropAndroid.postMessage(JSON.stringify({type:'api',id,body}))
+ })
+}
+async function api(op,data={}){
+ const body={areaId:S.areaId,role:S.role,adminView:S.adminViews?.mode,u:S.u,d:S.d,m:S.m,milk:S.milk,op,...data}
+ const a=bundledApp?await androidApi(body):await (await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})).json()
+ if(a.error)throw Object.assign(Error(a.error),{credited:a.credited,rejected:a.rejected})
+ return a
+}
+async function load(op='view',data={}){
+if(bundledApp&&op==='logout'){S={login:true};render();try{await api('logout')}catch{}return}
+try{const previous=S;const result=await api(op,data);if(op=='view'&&previous!==S)return;if(op=='view')notifyChanges(result);if(op=='view'&&JSON.stringify(result)===JSON.stringify(S)&&!Object.keys(data).length)return;S=result;render();if(!S.login&&!['login','view'].includes(op))toast('Saved successfully')}catch(e){toast(e.message)}}
+function go(p){playTone(p);page=p;render();scrollTo(0,0);popBadge(p)}
+function day(d){load('view',{d,m:d.slice(0,7)})}
+function modal(title,html){$('box').innerHTML='<div class=row><h2>'+title+'</h2><button aria-label="Close" onclick="box.close()">×</button></div>'+html;localize(box);box.showModal();box.scrollTop=0;if(!reduced.matches)box.querySelectorAll(':scope > *:not(:first-child)').forEach((el,i)=>el.animate({opacity:[0,1],transform:['translateY(8px)','none']},{duration:250,delay:Math.min(i*32,135),fill:'backwards'}))}
+function save(op,data){box.close();load(op,data)}
+// Layered meadow artwork. Each animal has its own head, ears, blink and tail.
+const cowFace=` <path fill="#d3a55a" d="M-4 17Q-16 9-9 0Q-7 9 3 8M27 8Q37 8 38-1Q44 14 28 17"/>
+ <g class=ears><path fill="var(--coat)" d="M1 18Q-22 3-25 15Q-16 31 2 24M27 15Q53 3 53 16Q44 30 27 23"/>
+ <path fill="#eaa090" d="M-3 21l-16-5q6 9 16 5M32 20l15-4q-5 8-15 4"/></g>
+ <path fill="#fff8e8" d="M-6 25Q-6 5 12 5Q33 3 33 25L26 48H-1Z"/>
+ <path fill="var(--coat)" d="M-6 29Q-8 4 10 6L7 16Q13 31-5 36M21 6Q39 11 31 33Q18 31 21 6"/>
+ <g class=blink fill="#10221e" stroke="white" stroke-width="1.2"><ellipse cx="3" cy="25" rx="3.5" ry="4.7"/><ellipse cx="23" cy="25" rx="3.5" ry="4.7"/></g>
+ <rect x="-5" y="35" width="35" height="19" rx="10" fill="#ffb8a4"/>
+ <g fill="#88473c"><ellipse cx="3" cy="43" rx="2.4" ry="3"/><ellipse cx="22" cy="43" rx="2.4" ry="3"/></g>
+ <path d="M10 49q3 2 6 0" stroke="#a1574d" fill="none" stroke-linecap="round"/>
+`
+function cow(x,y,scale,calf=false){
+ const coat=calf?'#a65e36':'#203738'
+ return `<g transform="translate(${x} ${y}) scale(${scale} ${Math.abs(scale)})" class="${calf?'baby':'mother'}" style="--coat:${coat}">
+ <ellipse cx="64" cy="103" rx="65" ry="8" fill="#163d32" opacity=".27"/>
+ <g class="tail"><path d="M111 28Q130 37 125 58T133 82" fill="none" stroke="var(--coat)" stroke-width="3"/><path d="M130 76q-3 12 11 15l-6-14" fill="var(--coat)"/></g>
+ <path fill="#c9bfa9" d="M32 58l6 40h10l3-43M91 60l-5 39h10l11-39"/>
+ <path fill="#f9a892" d="M72 68q-2 16 10 12l2 6h3l1-7 6-2 1 6h3l1-18"/>
+ <path fill="#fff6dd" d="M14 41Q16 15 45 16L99 14Q127 13 120 53L117 101H106L99 64Q80 80 52 73L30 68L25 103H14Z"/>
+ <path fill="var(--coat)" d="M15 50Q12 14 45 16L51 16Q58 36 44 45T29 76L14 78ZM69 15Q65 32 81 35T105 55Q110 65 119 59Q129 9 99 14ZM59 74Q54 57 69 56T87 72Q77 77 59 74"/>
+ <path fill="#1d3331" d="M13 97h13v7H11ZM105 95h12v7h-14ZM37 92h11v7H36ZM86 92h11v7H84Z"/>
+ <path d="M12 38Q22 54 40 53" fill="none" stroke="#de6542" stroke-width="6"/>
+ <path class=collarBell d="M28 54l-5 9h14l-3-9" fill="#ffbc3e"/>
+ <g class="${calf?'calfHead':'cowHead'}">
+${cowFace}
+ </g></g>`
+}
+function crow(x,y,k,delay){
+ return `<g transform="translate(${x} ${y}) scale(${k})"><g class=flight style="animation-delay:${delay}s">
+ <g fill="#263a43"><path class=wingBack d="M0 1Q-1-9 12-12L8-8L10-7Z"/>
+ <path d="M-11 1l-6-4 3 5-3 3 9-1Q0 9 6 2Q11-6 4-6Q1-6 0-2Z"/>
+ <path class=wing d="M1 1Q-4-16-21-13L-16-9H-19L-13-6L-15-5L-2 3Z"/></g>
+ <circle cx="5" cy="-3" r="1.35" fill="#fff9e1"/><path fill="#ffb348" d="M8-4l6 3H8Z"/></g></g>`
+}
+const sun=`<g class=daylight><g class=sunDance>
+ <circle cx="317" cy="65" r="46" fill="#fff6c3" opacity=".48"/>
+ <g class=sunbeams stroke="#ffbb38" stroke-linecap="round" stroke-width="4">${Array.from({length:12},(_,i)=>`<path transform="rotate(${30*i} 317 65)" d="M317 24v-8"/>`).join('')}</g>
+ <circle cx="317" cy="65" r="34" fill="#ffd05d"/>
+ <g class=sunEyes fill="#69472a"><ellipse cx="306" cy="62" rx="2.7" ry="4"/><ellipse cx="328" cy="62" rx="2.7" ry="4"/></g>
+ <g fill="#ff9662"><ellipse cx="298" cy="69" rx="5" ry="3"/><ellipse cx="336" cy="69" rx="5" ry="3"/></g>
+ <path d="M310 70q7 10 14 0" stroke="#69472a" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+ </g></g>`
+const windmill=`<g transform="translate(369 96)">
+ <path fill="#fff1d0" d="M-6 0L-12 51H13L6 0Z"/><path d="M-9 1L0-11L9 1" fill="#c25539"/>
+ <path d="M0 15v7" stroke="#20423e" stroke-width="4"/>
+ <g class=millBlades>${[0,90,180,270].map(a=>`<g transform="rotate(${a})"><path d="M0 0V-35" stroke="#664732" stroke-width="2"/><path d="M1-11V-35H10L7-11Z" fill="#fff3db" stroke="#9e5639" stroke-width="1.5"/></g>`).join('')}</g>
+ <circle r="5" fill="#eb7445" stroke="#ffedbb" stroke-width="2"/></g>`
+
+const goatFace=`<path d="M6 10Q-4-8 4-16Q4-5 14 6M24 7Q36-8 29-16Q42-9 33 12" fill="#96603e" stroke="#744433" stroke-width="2"/>
+ <g class="ears"><path fill="#c88b4d" d="M5 12Q-20 2-21 8Q-15 25 5 24M30 10Q54 2 55 9Q49 25 28 23"/>
+ <path fill="#ffbf98" d="M0 20L-15 11Q-11 22 0 20M35 20L49 11Q46 22 35 20"/></g>
+ <path class="beard" fill="#e3b783" d="M9 39L13 62L17 57L21 64L25 39"/>
+ <path fill="#fff4d9" d="M-3 22Q-6 2 15 2Q38 1 36 21L27 44Q17 55 6 44Z"/>
+ <path fill="#d69851" d="M-3 26Q-7 1 11 3L8 21Q2 25-3 26M19 3Q38-2 36 26L24 19Z"/>
+ <g class="blink" fill="#342b22"><ellipse cx="5" cy="23" rx="3.3" ry="4"/><ellipse cx="27" cy="23" rx="3.3" ry="4"/></g>
+ <ellipse cx="16" cy="38" rx="11" ry="8" fill="#ffc398"/><path d="M11 34Q16 32 21 34L16 39Z" fill="#674034"/><path d="M11 40Q16 45 21 40" stroke="#704938" fill="none" stroke-width="1.8"/>`
+const buffaloFace=`<g fill="#d5b682" stroke="#533d34" stroke-width="2"><path d="M1 18C-20 21-41 5-25-12C-27 5-14 6 6 5Z"/><path d="M32 17C58 21 71 0 57-12C62 3 46 7 29 5Z"/></g>
+ <g class="ears"><path d="M0 22Q-21 12-24 22Q-10 38 5 30M29 21Q51 11 58 22Q44 39 29 30" fill="#263135"/><path d="M-18 23Q-11 32-2 26M36 26Q46 32 52 23" fill="#d58e7f"/></g>
+ <path fill="#3b484e" d="M-9 22Q-11 2 16 2Q46 0 41 28L34 51H-2Z"/>
+ <path d="M-1 13Q9-2 27 6L21 9L28 12Q16 10 7 18L10 12Z" fill="#5f7079"/>
+ <g class="blink" fill="#101f23" stroke="#fff6df" stroke-width="1.5"><ellipse cx="4" cy="25" rx="4.2" ry="5"/><ellipse cx="28" cy="25" rx="4.2" ry="5"/></g>
+ <rect x="-5" y="36" width="42" height="23" rx="12" fill="#a69a9c"/>
+ <g fill="#493c41"><ellipse cx="5" cy="45" rx="3.2" ry="3.5"/><ellipse cx="27" cy="45" rx="3.2" ry="3.5"/></g><path d="M11 51Q16 56 21 51" stroke="#56404c" stroke-width="2" fill="none"/>`
+const herd=`
+ <g class="buffalo" transform="translate(195 153) scale(.77)">
+ <ellipse fill="#113e33" opacity=".32" cx="66" cy="103" rx="64" ry="8"/>
+ <path class="tail" stroke="#233235" stroke-width="5" fill="none" d="M113 28Q129 31 128 67L134 86"/>
+ <path fill="#192c30" d="M32 56L34 99H47L53 57M88 54L84 99H97L105 53"/>
+ <path fill="#35454c" d="M8 31Q17 2 47 8Q56 14 80 12Q125 3 122 42L116 104H103L99 69Q66 84 32 70L24 104H10Z"/>
+ <path d="M33 16Q47 6 65 18L107 16Q81 24 53 21Z" fill="#596871"/>
+ <path d="M8 36Q22 69 47 48" fill="none" stroke="#eb7346" stroke-width="6"/>
+ <path fill="#ffcc49" d="M28 56H36L39 68H24Z"/>
+ <g class="buffaloHead">${buffaloFace}</g></g>
+ <g class="goat" transform="translate(139 179) scale(-.59 .59)">
+ <ellipse cx="60" cy="97" rx="59" ry="8" fill="#11362e" opacity=".32"/>
+ <path class="kidTail" fill="#fff2cf" d="M102 36Q128 8 124 23Q122 36 106 44"/>
+ <path fill="#bf8759" d="M33 51L42 94H52L50 52M90 53L78 94H88L103 57"/>
+ <path fill="#fff1ce" d="M9 25Q21 15 32 16L45 33L89 27Q121 24 112 54L107 98H97L90 63Q58 75 32 58L26 98H16Z"/>
+ <path d="M70 31Q84 53 96 46L109 62L113 40Q110 22 70 31" fill="#c78949"/>
+ <path d="M12 42L37 32" fill="none" stroke="#359ca5" stroke-width="6"/>
+ <g class="goatHead">${goatFace}</g></g>
+ ${cow(314,143,.77)}`
+
+const art=`<svg class=pasture viewBox="0 0 420 260" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
+ ${sun}
+ <g class=nightlight fill="#ffefb6"><path d="M320 30a34 34 0 1 0 32 45A36 36 0 0 1 320 30"/>${Array.from({length:24},(_,i)=>`<circle cx="${155+(i*47)%266}" cy="${10+(i*29)%94}" r="${i%3?1:1.7}"/>`).join('')}</g>
+ <g class=clouds fill="#fffef0"><path d="M147 61q3-12 17-10 11-27 32-5 17-4 23 15Z"/><path d="M338 84q6-13 17-9 8-27 32-7 9-3 19 16Z"/></g>
+ ${crow(228,43,.86,0)}<g class=secondBird>${crow(247,62,.62,-1.4)}</g>
+ <g class=terrain>
+ <path fill="#8fbcad" d="M56 220Q135 118 193 113T293 99Q350 69 420 117V260H50"/>
+ <path fill="#57967e" d="M54 231Q155 131 235 139T420 89V260H54"/>
+ <g fill="#276657">${[182,198,216,321,338,364,383,404,419].map((x,i)=>`<ellipse class=farmTree style="animation-delay:-${i*.6}s" cx="${x}" cy="${137-i*3}" rx="${9+i%3}" ry="${25+(i*7)%20}"/>`).join('')}</g>
+ ${windmill}
+ <g transform="translate(259 83)"><path d="M0 0V-22" stroke="#775b3a" stroke-width="2"/><g transform="translate(0 -22)"><path class=barnFlag fill="#ef694e" d="M0 0L21 5L0 11Z"/></g></g>
+ <g transform="translate(227 79)"><path fill="#b54830" d="M0 42L36 10H77L98 42V79H0Z"/><path fill="#e87548" d="M0 42L32 6L63 42V78H0Z"/><path fill="#214744" d="M-6 42L12 12L32 2H76L94 15L105 43H60L47 20L32 11L17 20L2 45Z"/><path fill="#73332b" stroke="#ffebc2" stroke-width="3" d="M17 79V48H45V79ZM17 48L45 79M17 79L45 48"/><circle class=barnLamp cx="32" cy="30" r="7" fill="#ffe4a9"/><path stroke="#ffd77b" stroke-width="8" d="M72 50V63M87 50V63"/></g>
+ <path fill="#99bf67" d="M0 250Q54 143 159 145T420 165V260H0"/>
+ <path fill="#7fa948" d="M0 260Q160 179 420 132V260"/>
+ <path stroke="#f7d397" stroke-width="4" d="M120 193L299 154M151 176v28M177 170v28M202 164v28M227 158v28M252 153v28"/>
+ <path fill="#4e8c52" d="M0 237Q167 183 282 179T420 160V260H0"/>
+ <path fill="#33785a" d="M0 241Q138 193 264 220T420 206V260H0"/>
+ ${cow(117,122,-.40,true)}${herd}
+ <path fill="#225d49" d="M0 260v-24q103-18 196 24M284 260q90-29 136-29v29"/>
+ ${Array.from({length:42},(_,i)=>`<g transform="translate(${(i*97)%421} ${229+i*13%35})"><path class=flower style="animation-delay:-${i%5*.35}s" d="M0 6l-3-10 5 7 4-10-3 13" fill="#91b854"/><circle cy="-3" r="${1+i%3}" fill="${i%2?'#ffce69':'#fff4d9'}"/></g>`).join('')}
+ </g></svg>`
+
+const icons={Today:'M3 10L12 3L21 10V21H15V14H9V21H3Z',Bookings:'M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7',News:'M4 4H18V20H4ZM18 8H21V18Q21 20 18 20M7 8H15M7 12H10V16H7ZM12 12H15M12 16H15',Billing:'M5 3H19V21L15 19L12 21L9 19L5 21ZM9 8H15M9 13H14',Policy:'M12 2L21 6V12Q20 19 12 22Q4 19 3 12V6ZM8 12L11 15L16 9'}
+let ml=localStorage.getItem('milkround.language')==='ml'
+const words=Object.fromEntries(`Today|ഇന്ന്
+Bookings|ബുക്കിങ്
+Billing|ബിൽ
+Policy|നിബന്ധനകൾ
+Farm dashboard|ഫാം വിവരങ്ങൾ
+My delivery|എന്റെ പാൽവിതരണം
+Farmer · Demo|കർഷകൻ · ഡെമോ
+Demo account|ഡെമോ അക്കൗണ്ട്
+Delivery date|വിതരണ തീയതി
+Manage delivery|വിതരണം ക്രമീകരിക്കുക
+Available stock|ബാക്കിയുള്ള പാൽ
+My allocation|എനിക്ക് അനുവദിച്ചത്
++ Log yield|+ അളവ് ചേർക്കുക
+Edit yield|അളവ് തിരുത്തുക
+Awaiting yield|അളവ് ചേർത്തിട്ടില്ല
+Book milk|പാൽ ബുക്ക് ചെയ്യുക
+Morning yield|രാവിലെ ലഭിച്ചത്
+Demand|ആവശ്യം
+Allocated|അനുവദിച്ചത്
+Delivery round|പാൽവിതരണം
+# / # delivered|# / # നൽകി
+# L short of requests. Tap a household to adjust.|# ലിറ്റർ കുറവുണ്ട്. അളവ് മാറ്റാൻ വീട് തിരഞ്ഞെടുക്കുക.
+Monthly|മാസവരി
+Pre-booked|മുൻകൂർ ബുക്കിങ്
+Pending|നൽകാനുണ്ട്
+Delivered|നൽകി
+No-show|സ്വീകരിച്ചില്ല
+Skipped|ഒഴിവാക്കി
+Late cancellation|വൈകി റദ്ദാക്കി
+No bookings for this date.|ഈ തീയതിയിൽ ബുക്കിങ് ഇല്ല.
+No booking for this day.|ഈ ദിവസം ബുക്കിങ് ഇല്ല.
+# L requested|ആവശ്യപ്പെട്ടത് # ലിറ്റർ
+Yield has yet to be logged.|ലഭിച്ച പാലിന്റെ അളവ് ചേർത്തിട്ടില്ല.
+No delivery / Opt out|ഈ ദിവസം പാൽ വേണ്ട
+Reserve milk|പാൽ ബുക്ക് ചെയ്യുക
+₹#/L + ₹# per delivery|ലിറ്ററിന് ₹# + ഓരോ വിതരണത്തിനും ₹#
+Monthly plan|മാസവരി പദ്ധതി
+One day|ഒരു ദിവസം
+Upcoming deliveries|വരാനിരിക്കുന്ന വിതരണങ്ങൾ
+View|കാണുക
+No scheduled deliveries.|വിതരണമൊന്നും നിശ്ചയിച്ചിട്ടില്ല.
+Account credit|അക്കൗണ്ടിൽ ശേഷിക്കുന്ന തുക
+Balance due|അടയ്ക്കാനുള്ള തുക
+# L delivered|നൽകിയത് # ലിറ്റർ
+₹# paid|അടച്ചത് ₹#
+Pay with UPI or card|UPI അല്ലെങ്കിൽ കാർഡ് വഴി അടയ്ക്കുക
+Monthly charges|ഈ മാസത്തെ ചാർജുകൾ
+No charges.|ചാർജില്ല.
+Payments by service date|വിതരണ തീയതി പ്രകാരം അടച്ച തുക
+Settlement|ബിൽ അടവ്
+Sample advance|മാതൃകാ മുൻകൂർ തുക
+Monthly advance|മാസവരി മുൻകൂർ തുക
+Booking fee|ബുക്കിങ് ഫീസ്
+Cancellation & refunds|റദ്ദാക്കലും പണം തിരികെ ലഭിക്കലും
+Opt out before #:00 IST the previous day. After the cutoff, advance booking fees are non-refundable. Late cancellations and no-shows cost the full booked amount, including the fee.|തലേന്ന് #:00 മണിക്ക് (IST) മുമ്പ് ഒഴിവാക്കണം. അതിനുശേഷം മുൻകൂർ ബുക്കിങ് ഫീസ് തിരികെ ലഭിക്കില്ല. വൈകി റദ്ദാക്കിയാലോ പാൽ സ്വീകരിക്കാതിരുന്നാലോ ഫീസ് ഉൾപ്പെടെ മുഴുവൻ തുകയും നൽകണം.
+Timely skips reverse the entire charge. Short deliveries are billed by actual litres. Zero supply incurs no fee. Excess payments appear as credit for that service month. Contact the farmer to arrange a manual refund.|സമയപരിധിക്കുള്ളിൽ ഒഴിവാക്കിയാൽ ചാർജില്ല. പാൽ കുറവാണെങ്കിൽ നൽകിയ അളവിന് മാത്രം വില ഈടാക്കും. ഒട്ടും ലഭിച്ചില്ലെങ്കിൽ ഫീസില്ല. അധികം അടച്ച തുക ആ മാസത്തെ അക്കൗണ്ടിൽ ക്രെഡിറ്റായി കാണാം. പണം തിരികെ ലഭിക്കാൻ കർഷകനെ ബന്ധപ്പെടുക.
+₹# per litre plus ₹# per day. Single bookings require the fee upfront. Pay remaining milk charges at month end. Monthly plans prepay all deliveries for as many days as the starting month contains. Renew manually. Each household can reserve each milk type once per date, including skipped dates.|ലിറ്ററിന് ₹# കൂടാതെ ദിവസവും ₹# ഫീസ്. ഒരു ദിവസത്തേക്ക് ബുക്ക് ചെയ്യുമ്പോൾ ഫീസ് മുൻകൂറായും പാൽവില മാസാവസാനവും അടയ്ക്കണം. മാസവരി പദ്ധതിയിൽ തുടങ്ങുന്ന മാസത്തിലെ ദിവസങ്ങളുടെ എണ്ണത്തിന് തുല്യമായ ദിവസങ്ങൾക്ക് മുഴുവൻ തുകയും മുൻകൂർ അടയ്ക്കണം. കാലാവധി തീരുമ്പോൾ സ്വയം പുതുക്കണം. ഒരു വീട്ടിലേക്ക് ഒരു തീയതിയിൽ ഒരിക്കൽ മാത്രമേ ബുക്ക് ചെയ്യാനാകൂ. ഒഴിവാക്കിയ ദിവസങ്ങൾക്കും ഇത് ബാധകമാണ്.
+Subscriptions receive priority, then one-day reservations, in booking order within each group. Farmer adjustments take precedence.|ആദ്യം മാസവരിക്കാർക്കും തുടർന്ന് ഏകദിന ബുക്കിങ്ങുകൾക്കും പാൽ അനുവദിക്കും. ഓരോ വിഭാഗത്തിലും ബുക്കിങ് ക്രമം പാലിക്കും. കർഷകൻ വരുത്തുന്ന മാറ്റങ്ങൾക്കാണ് മുൻഗണന.
+Litres|ലിറ്റർ
+Save & allocate|സൂക്ഷിച്ച് വീതിക്കുക
+Requested # L|ആവശ്യം # ലിറ്റർ
+Allocated # L|അനുവദിച്ചത് # ലിറ്റർ
+Record delivered litres|നൽകിയ അളവ് രേഖപ്പെടുത്തുക
+Set allocation|അളവ് നിശ്ചയിക്കുക
+Reset to auto|സ്വയം വീതിക്കുക
+Charge full booking?|മുഴുവൻ തുകയും ഈടാക്കണോ?
+Mark no-show|സ്വീകരിച്ചില്ലെന്ന് രേഖപ്പെടുത്തുക
+Record zero delivered for unavailable milk. Completed entries are final.|പാൽ ലഭ്യമല്ലെങ്കിൽ നൽകിയ അളവ് പൂജ്യം എന്ന് രേഖപ്പെടുത്തുക. പൂർത്തിയായ രേഖകൾ തിരുത്താനാകില്ല.
+Only pending deliveries with logged yield can be edited.|ലഭിച്ച പാലിന്റെ അളവ് ചേർത്ത ശേഷം പൂർത്തിയാകാത്ത വിതരണങ്ങൾ മാത്രം തിരുത്താം.
+Skip #?|# തീയതിയിലെ വിതരണം ഒഴിവാക്കണോ?
+Late cancellation. The booking fee is non-refundable. You will be charged ₹# in full.|സമയപരിധി കഴിഞ്ഞു. ബുക്കിങ് ഫീസ് തിരികെ ലഭിക്കില്ല. മുഴുവൻ തുകയും (₹#) ഈടാക്കും.
+No charge. Any advance becomes a credit.|ചാർജില്ല. മുൻകൂർ തുക അക്കൗണ്ടിൽ ക്രെഡിറ്റാകും.
+Confirm opt-out|ഒഴിവാക്കൽ സ്ഥിരീകരിക്കുക
+Monthly subscription|മാസവരി
+Pre-book milk|പാൽ മുൻകൂർ ബുക്ക് ചെയ്യുക
+First delivery|ആദ്യ വിതരണ ദിവസം
+Cancel before #:00 IST the previous day. Later cancellations and no-shows are fully chargeable. The booking fee is then non-refundable.|തലേന്ന് #:00 മണിക്ക് (IST) മുമ്പ് റദ്ദാക്കണം. അതിനുശേഷം റദ്ദാക്കിയാലോ പാൽ സ്വീകരിക്കാതിരുന്നാലോ മുഴുവൻ തുകയും ഈടാക്കും. ബുക്കിങ് ഫീസ് തിരികെ ലഭിക്കില്ല.
+Continue to payment|പണം അടയ്ക്കുക
+# daily deliveries through #|# ദിവസത്തേക്ക്, # വരെ
+₹# upfront|മുൻകൂർ ₹#
+₹# upfront + ₹# on delivery|മുൻകൂർ ₹# + വിതരണം ചെയ്താൽ ₹#
+Select date|തീയതി തിരഞ്ഞെടുക്കുക
+Demo checkout|ഡെമോ പേയ്‌മെന്റ്
+No real money moves.|യഥാർഥ പണം ഈടാക്കില്ല.
+Simulate UPI|UPI പരീക്ഷിക്കുക
+Simulate card|കാർഡ് പരീക്ഷിക്കുക
+Checkout unavailable|ഇപ്പോൾ പണമടയ്ക്കാനാകില്ല
+Account ID|അക്കൗണ്ട് ഐഡി
+Password|പാസ്‌വേഡ്
+Sign in|പ്രവേശിക്കുക
+Sign out|പുറത്തുകടക്കുക
+Close|അടയ്ക്കുക
+Saved successfully|സൂക്ഷിച്ചു
+Invalid request|അസാധുവായ അഭ്യർത്ഥന
+Incorrect login|ലോഗിൻ വിവരങ്ങൾ തെറ്റാണ്
+Use half-litre increments|അര ലിറ്റർ വീതം അളവ് മാറ്റുക
+Already processed|ഇതിനകം പൂർത്തിയായി
+Exceeds allocation|അനുവദിച്ച അളവിൽ കൂടുതലാണ്
+Check start date and quantity|തുടങ്ങുന്ന തീയതിയും അളവും പരിശോധിക്കുക
+Dates overlap an existing booking|ഈ ദിവസങ്ങളിൽ നേരത്തേ ബുക്കിങ് ഉണ്ട്
+Nothing due|തുകയൊന്നും അടയ്ക്കാനില്ല
+Reduce manual allocations first. Completed deliveries are locked.|ആദ്യം നേരിട്ട് നിശ്ചയിച്ച അളവ് കുറയ്ക്കുക. പൂർത്തിയായ വിതരണങ്ങൾ മാറ്റാനാവില്ല.
+Payment provider unavailable. Verify account activity before retrying.|പേയ്‌മെന്റ് സേവനം ലഭ്യമല്ല. വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് അക്കൗണ്ട് പരിശോധിക്കുക.
+Capture pending. Contact farmer with payment ID.|പണമടവ് സ്ഥിരീകരിച്ചിട്ടില്ല. പേയ്‌മെന്റ് ഐഡിയുമായി കർഷകനെ ബന്ധപ്പെടുക.
+Slot unavailable. Payment recorded as credit. Contact farmer for refund.|ബുക്കിങ് ലഭ്യമല്ല. തുക ക്രെഡിറ്റായി രേഖപ്പെടുത്തി. പണം തിരികെ ലഭിക്കാൻ കർഷകനെ ബന്ധപ്പെടുക.
+Unable to process. Check your records before retrying.|പൂർത്തിയാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് രേഖകൾ പരിശോധിക്കുക.
+Payment failed or refunded. Check with your provider before paying again.|പണമടവ് പരാജയപ്പെട്ടു അല്ലെങ്കിൽ തുക തിരികെ ലഭിച്ചു. വീണ്ടും അടയ്ക്കും മുമ്പ് പരിശോധിക്കുക.
+Payment provider unavailable. Check payment status before paying again.|പേയ്‌മെന്റ് സേവനം ലഭ്യമല്ല. വീണ്ടും അടയ്ക്കും മുമ്പ് നില പരിശോധിക്കുക.
+Payment not captured. Check payment status before paying again.|പണമടവ് സ്ഥിരീകരിച്ചിട്ടില്ല. വീണ്ടും അടയ്ക്കും മുമ്പ് നില പരിശോധിക്കുക.
+Failed to fetch|സെർവറുമായി ബന്ധപ്പെടാനായില്ല`.split('\n').map(line=>line.split('|')))
+function tr(text){
+ if(!ml)return text
+ const s=text.trim()
+ if(Object.values(S.people||{}).some(n=>n===s||n.split(' · ')[0]===s))return text
+ const numbers=s.match(/\d{4}-\d\d-\d\d|\d+(?:\.\d+)?/g)||[]
+ const pattern=s.replace(/\d{4}-\d\d-\d\d|\d+(?:\.\d+)?/g,'#').replace('#:# IST','#:00 IST')
+ if(pattern.includes('#:00 IST'))numbers.splice(1,1)
+ const value=words[s]||words[pattern]
+ if(value)return text.replace(s,()=>value.replace(/#/g,()=>numbers.shift()))
+ for(const sep of [' · ','. '])if(s.includes(sep))return text.split(sep).map((v,i,a)=>tr(v+(sep=='. '&&i<a.length-1?'.':''))).join(sep=='. '?' ':sep)
+ return text
+}
+function localize(el){
+ if(!ml)return
+ const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT)
+ while(walker.nextNode())if(!walker.currentNode.parentElement.closest(".personal"))walker.currentNode.data=tr(walker.currentNode.data)
+ for(const attr of ['placeholder','aria-label'])for(const node of el.querySelectorAll('['+attr+']'))node.setAttribute(attr,tr(node.getAttribute(attr)))
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+reduced.addEventListener('change',syncCan)
+document.addEventListener('click',event=>{
+ if(reduced.matches||!event.detail||!event.target.closest('button:not(.theme),.actions a')||event.target.closest('nav'))return
+ const pulse=document.createElement('span')
+ pulse.className='tapPulse'
+ pulse.style.left=event.clientX-23+'px'
+ pulse.style.top=event.clientY-23+'px'
+ for(let j=0;j<5;j++){
+   const a=j*1.2566,drop=document.createElement('i')
+   drop.style.cssText='--x:'+Math.round(Math.sin(a)*28)+'px;--y:'+Math.round(Math.cos(a)*26-6)+'px;--a:'+j*72+'deg'
+   pulse.append(drop)
+ }
+ document.body.append(pulse)
+ const anim=pulse.animate([{transform:'scale(.25)',opacity:1},{transform:'scale(1.3)',opacity:.4}],{duration:420,easing:'ease-out'})
+ anim.onfinish=()=>pulse.remove()
+},true)
+function themeIcon(button){
+ const dark=document.documentElement.dataset.mode==='dark'
+ const label=dark?(ml?'വെളിച്ചമുള്ള തീം':'Light mode'):(ml?'ഇരുണ്ട തീം':'Dark mode')
+ button.title=label
+ button.setAttribute('aria-label',label)
+ button.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>':'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>'}</svg>`
+}
+function themeButton(){
+ const button=document.createElement('button')
+ button.className='theme'
+ themeIcon(button)
+ button.onclick=()=>{
+  const rect=button.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2
+  const swap=()=>{
+    const mode=document.documentElement.dataset.mode==='dark'?'light':'dark'
+    document.documentElement.dataset.mode=mode
+    localStorage.setItem('milkdrop.theme',mode)
+    themeIcon(button)
+  }
+  if(reduced.matches||!document.startViewTransition)return swap()
+  const effect=document.startViewTransition(swap)
+  effect.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${Math.hypot(innerWidth,innerHeight)}px at ${x}px ${y}px)`]}, {duration:480,easing:'cubic-bezier(.22,.85,.25,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})
+ }
+ return button
+}
+let previousScreen,previousTab
+// The level follows scroll position only. No business quantity is changed.
+const pourScene=`<footer class=dairy aria-hidden=true>
+<svg viewBox="0 0 370 260" class=milkArt>
+ <defs>
+ <linearGradient id=steel><stop stop-color="#5c9191"/><stop offset=".22" stop-color="#e4f5ec"/><stop offset=".57" stop-color="#bee1df"/><stop offset="1" stop-color="#72adae"/></linearGradient>
+ <clipPath id=inside><path d="M159 110H211V126Q232 135 232 149V218Q232 230 221 230H149Q138 230 138 218V149Q138 135 159 126Z"/></clipPath>
+ </defs>
+ <path d="M6 216Q80 147 187 198T364 213Q299 251 180 244T6 216" fill="var(--tint)"/>
+ <g fill="#73aa77">${Array.from({length:22},(_,i)=>`<g transform="translate(${30+i*14} ${208+i*13%25})"><path class=flower d="M0 4q-8-1-9-10l8 6 3-14 2 14 9-8Q11 3 0 4"/></g>`).join('')}</g>
+ <ellipse cx="183" cy="237" rx="83" ry="8" fill="#134036" opacity=".18"/>
+ ${cow(91,150,-.62,true)}
+ <g stroke="#235055" stroke-width="4" stroke-linejoin="round" fill="url(#steel)">
+ <path d="M155 111H215V123Q237 134 237 150V220Q237 235 222 235H148Q133 235 133 220V150Q133 134 155 123Z"/>
+ <path fill="none" stroke-width="6" d="M133 151H123Q109 151 117 166L133 182M237 151H247Q261 151 253 166L237 182"/>
+ </g>
+ <g clip-path="url(#inside)">
+ <rect x="138" y="109" width="94" height="122" fill="#72abab"/>
+ <g id=liquid><path class=foam d="M95 0q11-6 22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0V140H95Z" fill="#fffdf1"/>
+ <path class=bubbles d="M163 13a3 3 0 1 1-6 0a3 3 0 1 1 6 0M220 8a5 5 0 1 1-10 0a5 5 0 1 1 10 0" fill="#c2e5ee"/></g>
+ <path d="M148 147v60" stroke="#fff" stroke-width="7" opacity=".49" stroke-linecap="round"/>
+ </g>
+ <g id=flow><path d="M197 56Q185 72 185 92V225" stroke="#fffdf1" stroke-width="10" fill="none" stroke-linecap="round"/>
+ <path d="M195 58Q181 76 181 98" fill="none" stroke="#b6dce1" stroke-width="2"/>
+ <g class=splatter fill="#fdfdf9" stroke="#9cc9c9"><ellipse cx="170" cy="89" rx="3" ry="6" transform="rotate(-27 170 89)"/><ellipse cx="198" cy="93" rx="3" ry="6" transform="rotate(27 198 93)"/></g></g>
+ <g stroke="#235055" stroke-width="3" fill="url(#steel)"><rect x="147" y="101" width="76" height="12" rx="6"/><rect x="129" y="224" width="112" height="12" rx="6"/></g>
+ <path d="M185 150C129 211 240 211 185 150" fill="#189176" stroke="#154e44" stroke-width="3"/>
+ <g fill="#fff"><circle cx="179" cy="177" r="2.3"/><circle cx="191" cy="177" r="2.3"/></g><path d="M180 184q5 6 10 0" stroke="white" fill="none" stroke-width="2" stroke-linecap="round"/>
+ <g id=pitcher stroke="#255253" stroke-width="3.5" stroke-linejoin="round">
+ <path d="M221 75Q213 104 254 97L257 84" fill="none" stroke-width="8"/>
+ <path d="M196 57L213 46Q222 24 237 24H285Q296 24 296 35V83Q296 93 285 93H238Q222 93 213 75H196Z" fill="#fff8de"/>
+ <path fill="#e98956" d="M238 25H275V92H238Z" stroke="none"/>
+ <path d="M192 54h9v24h-9z" fill="#c9e8e7"/>
+ <path d="M267 58Q244 39 244 58T267 58" fill="#fff9e5" stroke="none"/>
+ </g>
+ <g id=shine fill="#ffbd49"><path d="M119 76l4 11 10 4-10 4-4 11-4-11-10-4 10-4Z M256 114l4 10 9 4-9 4-4 10-4-10-9-4 9-4Z M103 118l3 7 6 2-6 3-3 7-3-7-6-3 6-2Z"/></g>
+</svg></footer>`
+let pouringFrame
+function syncCan(){
+ cancelAnimationFrame(pouringFrame)
+ const footer=root.querySelector('.dairy')
+ if(!footer)return
+ const room=document.documentElement.scrollHeight-innerHeight
+ const destination=reduced.matches||room<2 ? .8 : Math.max(0,Math.min(1,1-(room-scrollY)/Math.min(195,room)))
+ const liquid=$('liquid'),jug=$('pitcher'),flow=$('flow'),shine=$('shine')
+ let level=Number(footer.dataset.level||0)
+ function fill(){
+   if(reduced.matches||Math.abs(level-destination)<.002)level=destination
+   else level+=(destination-level)*.095
+   footer.dataset.level=level
+   liquid.setAttribute('transform','translate(0 '+(234-level*115)+')')
+   const tilt=Math.min(1,level*6,(1-level)*7)
+   jug.setAttribute('transform','rotate('+(-2-tilt*14)+' 196 57)')
+   flow.style.opacity=reduced.matches?0:Math.min(1,tilt*3)
+   shine.style.opacity=Math.max(0,level*6-5)
+   if(level!==destination)pouringFrame=requestAnimationFrame(fill)
+ }
+ fill()
+}
+addEventListener('scroll',syncCan,{passive:true})
+addEventListener('resize',syncCan)
+const badgeArt={
+ News:`<path fill="#fff5dc" d="M15 17h42v38H15Z"/><path stroke="#358972" stroke-width="3" d="M22 25H49M22 32H49M40 39H49M40 45H49"/><path fill="#e59145" d="M28 34Q14 50 28 50T28 34"/>`,
+ Today:`<g transform="translate(22 18)"><g class=ears fill="#283e3b"><ellipse cx="-4" cy="10" rx="10" ry="5" transform="rotate(25 -4 10)"/><ellipse cx="32" cy="10" rx="10" ry="5" transform="rotate(-25 32 10)"/></g><path d="M3 7L1-3 11 4M24 7L26-3 16 4" fill="#ffc85b"/><rect width="29" height="33" rx="12" fill="#fff7dc"/><path d="M0 14Q0-4 15 1Q14 18 0 14" fill="#364540"/><g stroke="white" stroke-width=".8" fill="#173130"><circle cx="7" cy="13" r="2.6"/><circle cx="22" cy="13" r="2.6"/></g><rect x="-1" y="19" width="31" height="15" rx="7" fill="#f7a889"/><circle cx="7" cy="26" r="2"/><circle cx="21" cy="26" r="2"/></g>`,
+ Bookings:`<path d="M28 18H44V27Q51 31 51 37V53H21V37Q21 31 28 27Z" fill="#fffbe6"/><path d="M21 34H51V47H21Z" fill="#69bb9c"/><rect x="25" y="14" width="22" height="7" rx="3" fill="#e5754a"/><path class=checkMark d="M30 40l4 4 8-8" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ Billing:`<path d="M20 51q16 10 32 0v5q-16 10-32 0Z" fill="#ffb439"/><circle cx="36" cy="33" r="19" fill="#ffd457" stroke="#df8832" stroke-width="4"/><path stroke="#85501c" stroke-linecap="round" stroke-width="3" fill="none" d="M29 23H43M29 29H43M32 23Q46 31 30 34L41 44"/>`,
+ Policy:`<path d="M36 10Q65 41 48 53Q36 63 24 53Q7 41 36 10Z" fill="#fffdf1"/><path class=checkMark d="M26 38l7 7 13-14" stroke="#147955" stroke-width="5" stroke-linecap="round" fill="none"/>`,
+ Contacts:`<path d="M12 17Q36 29 60 17" stroke="#e66a41" stroke-width="8" fill="none"/><circle cx="36" cy="51" r="6" fill="#d88622"/><path d="M17 49Q24 42 23 34Q23 21 36 21Q49 21 49 34Q49 42 55 49Z" fill="#ffc54b"/><path d="M29 35q0-7 6-7" stroke="#fff5b0" stroke-width="4" fill="none" stroke-linecap="round"/>`
+}
+function popBadge(p){
+ const nav=root.querySelector('nav .active')
+ if(!nav||reduced.matches)return
+ const bounds=nav.getBoundingClientRect()
+ const badge=document.createElement('div')
+ badge.className='dairyBadge'
+ badge.style.left=Math.max(4,Math.min(innerWidth-76,bounds.left+bounds.width/2-36))+'px'
+ badge.style.top=(bounds.top-75)+'px'
+ badge.innerHTML=`<svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="33" fill="#174d42" stroke="#f8f4dd" stroke-width="3"/><g class=mascot>${badgeArt[p]}</g></svg>`
+ root.append(badge)
+ const choreo={
+ News:['rotate(-16deg) scale(.5)','rotate(8deg) scale(1.1)','rotate(-6deg)','none'],
+ Today:['scale(.75,1.2)','scale(1.12,.88)','rotate(-15deg)','rotate(12deg)','none'],
+ Bookings:['translateY(-16px) rotate(-14deg)','translateY(2px) scale(1.1,.9)','translateY(-5px)','none'],
+ Billing:['scaleX(.2)','scaleX(1)','scaleX(.08)','scaleX(1)','scaleX(.15)','scaleX(1)'],
+ Policy:['scale(.35,1.3)','scale(1.2,.72)','scale(.9,1.1)','none'],
+ Contacts:['rotate(-25deg)','rotate(24deg)','rotate(-19deg)','rotate(18deg)','rotate(-8deg)','none']
+ }
+ badge.querySelector('.mascot').animate({transform:choreo[p]},{duration:760,easing:'ease-out'})
+ badge.animate([{transform:'translateY(38px) scale(.22)',opacity:0},{transform:'translateY(-7px) scale(1.06)',opacity:1,offset:.22},{transform:'translateY(0) scale(1)',opacity:1,offset:.42},{transform:'translateY(0)',opacity:1,offset:.77},{transform:'translateY(20px) scale(.55)',opacity:0}],{duration:1070,easing:'ease-in-out'}).onfinish=()=>badge.remove()
+}
+
+function animateScreen(){
+ const active=root.querySelector('nav button.active'),tab=active?.getBoundingClientRect().left
+ const screen=S.login?'auth'+signup:S.role+page+S.d+S.m+S.u
+ const delta=(previousTab??tab)-tab,changed=screen!==previousScreen
+ previousTab=tab;previousScreen=screen
+ if(!changed||reduced.matches)return
+ const ease='cubic-bezier(.2,.8,.2,1)'
+ const enter=(element,index,dx=0,dy=14)=>element.animate([{opacity:0,transform:`translate(${dx}px,${dy}px) scale(.987)`},{opacity:1,transform:'none'}],{duration:370,delay:Math.min(index*43,175),easing:ease,fill:'backwards'})
+ root.querySelectorAll('main > section,main > .date, main > h1,main > .authBar').forEach((node,i)=>enter(node,i,Math.sign(-delta||0)*14))
+ Array.from(root.querySelectorAll('.line')).slice(0,7).forEach((node,i)=>enter(node,i+2,page==='Bookings'?15:0,9))
+ if(active){
+   if(delta)active.animate({transform:[`translateX(${delta}px)`,'translateX(0)']},{pseudoElement:'::before',duration:355,easing:ease})
+   const fx={News:'rotate(10deg)',Today:'translateY(-4px)',Bookings:'rotate(-13deg)',Billing:'scaleY(1.24)',Policy:'rotate(12deg)',Contacts:'translateY(-6px)'}
+   active.querySelector('svg').animate({transform:['scale(.84)',fx[page]+' scale(1.12)','none']},{duration:440,easing:'ease-out'})
+ }
+ if(page==='Contacts')root.querySelectorAll('.actions a').forEach((link,i)=>{if(i<6)enter(link,i+1,0,7)})
+ root.querySelector('.num')?.animate([{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:420,delay:90,easing:ease,fill:'backwards'})
+}
+
+function render(){
+ stopCamera()
+ root.classList.toggle("login",!!S.login)
+ root.dataset.page=page
+ document.documentElement.lang=ml?'ml':'en'
+ draw()
+ if(!S.login&&!S.adminViews&&savedReceipt()){
+  const retry=document.createElement('button')
+  retry.className='wide primary'
+  retry.textContent=langText('Check previous payment','മുൻ പണമടവ് പരിശോധിക്കുക')
+  retry.onclick=()=>finish(savedReceipt())
+  root.querySelector('h1')?.after(retry)
+ }
+ localize(root)
+ if(ml){
+   const policy=root.querySelector('nav button[onclick*="Policy"]')
+   if(policy)policy.lastChild.data='നയം'
+ }
+ const toggle=document.createElement('button')
+ toggle.className='language'
+ toggle.lang=ml?'en':'ml'
+ toggle.textContent=ml?'English':'മലയാളം'
+ toggle.onclick=()=>{ml=!ml;localStorage.setItem('milkround.language',ml?'ml':'en');$('msg').textContent='';render()}
+ root.querySelector('h1').after(toggle)
+ const head=root.querySelector('header')
+ if(head)head.querySelector('strong').after(soundButton(),themeButton())
+ else toggle.after(soundButton(),themeButton())
+ root.insertAdjacentHTML('beforeend',pourScene)
+ syncCan()
+ animateScreen()
+}
+
+Object.assign(words,{
+ Contacts:'വിലാസങ്ങൾ',Profile:'എന്റെ വിവരങ്ങൾ','My details':'എന്റെ വിവരങ്ങൾ','Edit details':'വിവരങ്ങൾ മാറ്റുക',
+ 'Phone or account ID':'ഫോൺ നമ്പർ അല്ലെങ്കിൽ ഐഡി','Phone number':'ഫോൺ നമ്പർ','Email':'ഇമെയിൽ',
+ 'Delivery address':'വിതരണ വിലാസം','Google Maps link':'ഗൂഗിൾ മാപ്സ് ലിങ്ക്',
+ 'Use current location':'ഇപ്പോഴത്തെ സ്ഥലം എടുക്കുക','Clear pin':'പിൻ നീക്കുക',
+ 'Save details':'സൂക്ഷിക്കുക','Open map':'മാപ്പ് തുറക്കുക',Call:'വിളിക്കുക',
+ 'Location unavailable. Allow location access or enter an address.':'സ്ഥലം ലഭിച്ചില്ല. ലൊക്കേഷൻ അനുമതി നൽകുക അല്ലെങ്കിൽ വിലാസം ചേർക്കുക.',
+ 'Use HTTPS for GPS or enter an address.':'ജിപിഎസിന് സുരക്ഷിത കണക്ഷൻ വേണം. പകരം വിലാസം ചേർക്കാം.',
+ 'Locating…':'സ്ഥലം കണ്ടെത്തുന്നു…','Phone number already registered':'നമ്പർ നേരത്തേ രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്',
+ 'Enter a valid phone number':'ശരിയായ ഫോൺ നമ്പർ നൽകുക','Enter a valid email':'ശരിയായ ഇമെയിൽ നൽകുക',
+ 'Paste a Google Maps link':'ഗൂഗിൾ മാപ്സ് ലിങ്ക് ചേർക്കുക',
+ 'Sign in to save personal details':'വിവരങ്ങൾ സൂക്ഷിക്കാൻ ലോഗിൻ ചെയ്യുക',
+ 'Use a link or a one-time GPS pin. A pin replaces the link.':'ലിങ്കോ ഇപ്പോഴത്തെ സ്ഥലത്തിന്റെ പിനോ ഉപയോഗിക്കുക. പിൻ എടുത്താൽ ലിങ്ക് മാറും.',
+ 'Only save a location with permission. No background tracking.':'അനുമതിയോടെ മാത്രം സ്ഥലം സൂക്ഷിക്കുക. തുടർച്ചയായി ട്രാക്ക് ചെയ്യില്ല.',
+ 'App admin':'അഡ്മിൻ','Society owner':'സൊസൈറ്റി ഉടമ','Delivery staff':'വിതരണക്കാരൻ',
+ 'Use the registered number and password to sign in.':'രജിസ്റ്റർ ചെയ്ത നമ്പറും പാസ്‌വേഡും ഉപയോഗിച്ച് പ്രവേശിക്കാം.',
+ 'Personal details are disabled in the public demo.':'പൊതു ഡെമോയിൽ സ്വകാര്യ വിവരങ്ങൾ ചേർക്കാനാകില്ല.'
+})
+function mapUrl(p){
+ const query=p.pin?p.pin.join(','):p.address
+ return p.link||(query?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query):'')
+}
+function links(p){
+ const url=mapUrl(p)
+ return '<div class=actions>'+(p.phone?'<a href="tel:'+esc(p.phone)+'">Call</a>':'')+(url?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">Open map</a>':'')+'</div>'
+}
+Object.assign(words,{'Leave delivery group':'ഗ്രൂപ്പിൽ നിന്ന് പുറത്തുകടക്കുക','Remove customer':'കസ്റ്റമറെ ഗ്രൂപ്പിൽ നിന്ന് നീക്കുക','Leave this delivery group? Your chat and group access will end.':'ഈ ഗ്രൂപ്പ് വിടണോ? ഈ ഗ്രൂപ്പിലേക്കുള്ള പ്രവേശനവും ചാറ്റും അവസാനിക്കും.','Remove this customer from your delivery group?':'ഈ കസ്റ്റമറെ നിങ്ങളുടെ വിതരണ ഗ്രൂപ്പിൽ നിന്ന് നീക്കണോ?','You have left the delivery group.':'നിങ്ങൾ ഗ്രൂപ്പ് വിട്ടു.','Customer removed from the group.':'കസ്റ്റമറെ ഗ്രൂപ്പിൽ നിന്ന് നീക്കി.','You cannot rejoin this group. Contact the supplier.':'ഈ ഗ്രൂപ്പിൽ വീണ്ടും ചേരാനാകില്ല. വിതരണക്കാരനെ ബന്ധപ്പെടുക.'})
+async function leaveGroup(){
+ if(!confirm(tr('Leave this delivery group? Your chat and group access will end.')+'\n'+langText('Pending deliveries will be cancelled. Late cancellations remain chargeable.','ബാക്കിയുള്ള ഡെലിവറികൾ റദ്ദാകും. സമയപരിധി കഴിഞ്ഞാൽ ചാർജ് ബാധകമാണ്.')))return
+ try{await api('leave_group');S=await api('view',{areaId:0});page='Today';render();toast(tr('You have left the delivery group.'))}catch(e){toast(e.message)}
+}
+async function removeCustomer(id){
+ if(!confirm(tr('Remove this customer from your delivery group?')+'\n'+langText('Pending deliveries will be cancelled without a new charge. This account cannot rejoin this group.','ബാക്കിയുള്ള ഡെലിവറികൾ പുതിയ ചാർജില്ലാതെ റദ്ദാകും. ഈ അക്കൗണ്ടിന് ഗ്രൂപ്പിൽ വീണ്ടും ചേരാൻ കഴിയില്ല.')))return
+ try{await api('remove_customer',{customer:id});box.close();S=await api('view',{u:undefined});render();toast(tr('Customer removed from the group.'))}catch(e){toast(e.message)}
+}
+function contact(i,compact=false){
+ const id=Object.keys(S.people)[i],p=S.profiles[id]||{}
+ return (compact?'':'<h2>'+nameOf(id)+'</h2>')+[p.phone,p.email,p.address,p.pin?.join(', ')].filter(Boolean).map(v=>'<p class=personal dir=auto>'+esc(v)+'</p>').join('')+links(p)+((S.role=='driver'&&!S.solo)||S.switch?'':'<button onclick="editContact('+i+')">Edit details</button>')+((S.role==='driver'||adminSupplier()&&S.areaId)&&(bundledApp||id.startsWith('home_'))?'<button class=removeCustomer onclick="removeCustomer(\''+esc(id)+'\')">'+tr('Remove customer')+'</button>':'')
+}
+function editContact(i){
+ const uid=Object.keys(S.people)[i],p=S.profiles[uid]||{}
+ let pin=p.pin,requestNo=0
+ const mail=!S.staff||S.role=='admin'
+ modal(nameOf(uid),`<form id=details>
+ ${(bundledApp||uid.startsWith('home_'))?`<label>Your name<input id=displayName required maxlength=70 value="${nameOf(uid)}"></label>`:''}
+ <label>Phone number<input type=tel id=phone maxlength=22 placeholder="+91" value="${esc(p.phone||'')}"></label>
+ ${mail?'<label>Email<input type=email maxlength=254 id=email value="'+esc(p.email||'')+'"></label>':''}
+ <label>Delivery address<textarea maxlength=300 id=address rows=2>${esc(p.address||'')}</textarea></label>
+ <label>Google Maps link<input type=url maxlength=2048 id=mapLink placeholder="https://maps.app.goo.gl/…" value="${esc(p.link||'')}"></label>
+ <small>Use a link or a one-time GPS pin. A pin replaces the link.</small>
+ <p><button type=button id=locate>Use current location</button> <button type=button id=clearPin>Clear pin</button></p>
+ <p role=status id=pinStatus></p><div id=preview></div>
+ <p>Only save a location with permission. No background tracking.</p>
+ <button class="primary wide" id=storeContact>Save details</button></form>`)
+ const form=$('details'),link=$('mapLink'),addr=$('address'),status=$('pinStatus'),submit=$('storeContact')
+ function refresh(){
+   $('clearPin').hidden=!pin
+   status.textContent=pin?pin.join(', '):''
+   const url=link.value.trim()
+   $('preview').innerHTML=links({pin,address:addr.value,link:/^https:\/\/(?:(?:www\.|maps\.)?google\.(?:co\.in|com)|maps\.app\.goo\.gl|goo\.gl)\//.test(url)?url:''})
+   localize($('preview'))
+ }
+ refresh()
+ addr.oninput=refresh
+ link.oninput=()=>{requestNo++;submit.disabled=false;pin=null;refresh()}
+ $('clearPin').onclick=()=>{requestNo++;submit.disabled=false;pin=null;refresh()}
+ $('locate').onclick=()=>{
+   if(!navigator.geolocation||!isSecureContext){status.textContent=tr('Use HTTPS for GPS or enter an address.');return}
+   const n=++requestNo
+   status.textContent=tr('Locating…');submit.disabled=true
+   navigator.geolocation.getCurrentPosition(({coords})=>{
+     if(!form.isConnected||!box.open||n!==requestNo)return
+     pin=[coords.latitude,coords.longitude].map(x=>Number(x.toFixed(6)))
+     link.value='';submit.disabled=false;refresh()
+     status.textContent+='  ±'+Math.round(coords.accuracy)+' m'
+   },()=>{if(n===requestNo){submit.disabled=false;status.textContent=tr('Location unavailable. Allow location access or enter an address.')}},{enableHighAccuracy:true,maximumAge:0,timeout:15000})
+ }
+ form.onsubmit=async e=>{
+   e.preventDefault()
+   if(submit.disabled)return
+   submit.disabled=true
+   try{
+     const result=await api('profile',{u:uid,name:$('displayName')?.value,phone:$('phone').value,email:mail?$('email').value:'',address:addr.value,link:link.value,pin})
+     box.close();box.replaceChildren();S=result;render();toast('Saved successfully')
+   }catch(err){status.textContent=tr(err.message);submit.disabled=false}
+ }
+}
+
+Object.assign(words,{
+ 'Sign up':'സൈൻ അപ്പ്','Sign in':'സൈൻ ഇൻ','Create account':'അക്കൗണ്ട് തുടങ്ങുക',
+ 'Customer sign-up':'കസ്റ്റമർ രജിസ്ട്രേഷൻ','Username, email or phone':'ഉപയോക്തൃനാമം, ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ',
+ 'Use 8 to 128 characters':'8 മുതൽ 128 വരെ അക്ഷരങ്ങൾ ഉപയോഗിക്കുക',
+ 'Account created. Sign in to continue.':'അക്കൗണ്ട് തയ്യാറായി. തുടരാൻ സൈൻ ഇൻ ചെയ്യുക.',
+ 'Email already registered':'ഇമെയിൽ നേരത്തേ രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്',
+ 'Email and phone are required':'ഇമെയിലും ഫോൺ നമ്പറും നൽകണം',
+ 'Admin panel':'അഡ്മിൻ പാനൽ','Customers':'കസ്റ്റമർമാർ','New registrations':'പുതിയ രജിസ്ട്രേഷനുകൾ',
+ 'Existing account':'നിലവിലുള്ള അക്കൗണ്ട്','Access denied':'പ്രവേശനത്തിന് അനുമതിയില്ല',
+ 'Household #':'വീട് #','Show password':'പാസ്‌വേഡ് കാണിക്കുക'
+})
+Object.assign(words,{
+ 'Delivery groups':'വിതരണ ഗ്രൂപ്പുകൾ','Group code':'ഗ്രൂപ്പ് കോഡ്','New group':'പുതിയ ഗ്രൂപ്പ്','Create group & code':'ഗ്രൂപ്പും കോഡും സൃഷ്ടിക്കുക',
+ 'New society':'പുതിയ സൊസൈറ്റി','Create society':'സൊസൈറ്റി സൃഷ്ടിക്കുക','Group name':'ഗ്രൂപ്പിന്റെ പേര്','Your name':'നിങ്ങളുടെ പേര്',
+ 'Enter your name':'പേര് നൽകുക','Choose a unique area name':'വ്യത്യസ്തമായ പേര് നൽകുക','Reload the app':'പേജ് പുതുക്കുക',
+ 'Invalid area code':'ഗ്രൂപ്പ് കോഡ് ശരിയല്ല','Driver password':'വിതരണക്കാരന്റെ പാസ്‌വേഡ്','Owner password (optional)':'ഉടമയുടെ പാസ്‌വേഡ് (വേണമെങ്കിൽ)',
+ 'Rename group':'പേര് മാറ്റുക','Save name':'പേര് സൂക്ഷിക്കുക','Download QR':'QR ഡൗൺലോഡ് ചെയ്യുക','Scan QR':'QR സ്കാൻ ചെയ്യുക',
+ 'Replace code':'കോഡ് മാറ്റുക','Group invitation':'ഗ്രൂപ്പിലേക്കുള്ള ക്ഷണം','No households yet':'ആരും ചേർന്നിട്ടില്ല',
+ 'Share this code or QR with households in this group only.':'ഈ കോഡോ QR ചിത്രമോ ഈ ഗ്രൂപ്പിലെ വീട്ടുകാർക്ക് മാത്രം നൽകുക.',
+ 'Scan with your phone camera and type the code here.':'ഫോൺ ക്യാമറയിൽ QR സ്കാൻ ചെയ്ത് ലഭിക്കുന്ന കോഡ് ഇവിടെ നൽകുക.',
+ 'This group shares your existing society plan.':'ഈ ഗ്രൂപ്പിനും നിലവിലെ സൊസൈറ്റി പ്ലാൻ മതിയാകും.',
+ 'New society with its own monthly plan and separate logins.':'സ്വന്തം മാസപ്ലാനും പ്രത്യേക ലോഗിനുകളുമുള്ള പുതിയ സൊസൈറ്റി.',
+ 'Switch':'മാറുക','Copy code':'കോഡ് പകർത്തുക','Copied':'പകർത്തി','Customers join with the group code.':'ഗ്രൂപ്പ് കോഡ് നൽകി കസ്റ്റമർമാർക്ക് ചേരാം.'
+})
+let cameraTrack,scanRun=0
+function stopCamera(){
+ scanRun++
+ if(cameraTrack)cameraTrack.getTracks().forEach(t=>t.stop())
+ cameraTrack=null
+ if($('videoScan'))$('videoScan').hidden=true
+}
+addEventListener('pagehide',stopCamera)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCamera()})
+async function scanCode(){
+ if(window.MilkDropAndroid){window.MilkDropAndroid.postMessage('{"type":"scan"}');return}
+ if(cameraTrack){stopCamera();return}
+ const video=$('videoScan'),serial=++scanRun
+ try{
+  const detector=new BarcodeDetector({formats:['qr_code']})
+  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}})
+  if(serial!==scanRun||!video.isConnected){stream.getTracks().forEach(t=>t.stop());return}
+  cameraTrack=stream;video.hidden=false;video.srcObject=stream;await video.play()
+  for(let i=0;i<150&&serial===scanRun;i++){
+   const result=await detector.detect(video)
+   if(serial!==scanRun)return
+   const code=result[0]?.rawValue?.trim().toUpperCase()
+   if(/^[A-Z0-9]{10}$/.test(code||'')){$('groupCode').value=code;stopCamera();return}
+   await new Promise(r=>setTimeout(r,220))
+  }
+ }catch{}
+ if(serial===scanRun){stopCamera();toast(tr('Scan with your phone camera and type the code here.'))}
+}
+function groupList(){
+ modal('Delivery groups',`<p class=personal>${esc(S.groupOwner)}</p>
+ ${S.role==='driver'||adminSupplier()?`<button class="primary wide" onclick="groupForm('create_group')">+ ${tr('Create delivery group')}</button>`:''}
+ ${S.areas.map(a=>`<div class="line row"><div class=grow><b class=personal>${esc(a.name)}</b>${a.logins.length?'<br><small>'+a.logins.map(esc).join(' · ')+'</small>':''}</div>
+ ${a.id===S.areaId?(S.role==='driver'||(adminSupplier()&&S.adminViews.canInvite)?'<button class=active onclick="showInvite()">Group code</button>':'<span class=tag>✓</span>'):`<button onclick="changeGroup('switch_area',{target:${a.id}})">Switch</button>`}</div>`).join('')}
+ <p id=groupError role=alert></p>`)
+}
+function groupForm(op){
+ const create=op==='create_area',rename=op==='rename_area'
+ modal(create?'New society':rename?'Rename group':'New group',`
+ ${rename?'':`<p>${create?'New society with its own monthly plan and separate logins.':'This group shares your existing society plan.'}</p>`}
+ <form id=groupFormEl><label>Group name<input id=placeName required maxlength=70 value="${rename?esc(S.areaName):''}"></label>
+ ${create?'<label>Driver password<input id=driverPW type=password autocomplete=new-password minlength=8 maxlength=128 required></label><label>Owner password (optional)<input id=farmPW type=password autocomplete=new-password minlength=8 maxlength=128></label>':''}
+ <p id=groupError role=alert></p>
+ <button class="primary wide">${create?'Create society':rename?'Save name':'Create group & code'}</button></form>`)
+ $('groupFormEl').onsubmit=e=>{e.preventDefault();changeGroup(op,{areaName:$('placeName').value,driverPassword:$('driverPW')?.value,farmPassword:$('farmPW')?.value})}
+}
+async function changeGroup(op,data){
+ const buttons=box.querySelectorAll('button')
+ buttons.forEach(b=>b.disabled=true)
+ try{
+  const next=await api(op,data)
+  if(!next.areaId||next.locked){box.close();S=next;render();return}
+  S=next;page='Today';posts=[];box.close();render();scrollTo(0,0)
+  if(op!=='switch_area'&&(!S.adminViews||S.adminViews.canInvite))await showInvite()
+ }catch(e){if($('groupError'))$('groupError').textContent=tr(e.message);else toast(e.message)}
+ finally{buttons.forEach(b=>b.disabled=false)}
+}
+async function showInvite(replace=false){
+ if(replace&&!confirm(langText('Disable the old code? Existing members stay in this group.','പഴയ കോഡ് പ്രവർത്തനരഹിതമാക്കണോ? ഇപ്പോഴുള്ള അംഗങ്ങൾ ഗ്രൂപ്പിൽ തുടരും.')))return
+ try{
+ const a=await api(replace?'rotate_code':'invite')
+ if(!a.qr)return load()
+ const image='data:image/png;base64,'+a.qr
+ const logins=S.areas.find(g=>g.id===S.areaId)?.logins||[]
+ modal('Group invitation',`<div class=invite><h2 class=personal>${esc(S.areaName)}</h2>
+ ${logins.length?'<small>'+langText('Staff sign-in IDs','ജീവനക്കാരുടെ ലോഗിൻ ഐഡികൾ')+' · '+logins.map(esc).join(' · ')+'</small>':''}
+ <img src="${image}" alt="QR"><b id=inviteCode>${a.code}</b>
+ <p>Share this code or QR with households in this group only.</p>
+ <div class=actions><a href="${image}" download="MilkDrop-group-${S.areaId}.png">Download QR</a><button id=copy>Copy code</button></div>
+ <div class=actions><button onclick="groupForm('rename_area')">Rename group</button><button onclick="showInvite(true)">Replace code</button></div>
+ <button class=wide onclick="groupList()">Delivery groups</button></div>`)
+ if(window.MilkDropAndroid)box.querySelector('a[download]').onclick=e=>{
+  e.preventDefault()
+  window.MilkDropAndroid.postMessage(JSON.stringify({type:'qr',data:a.qr}))
+ }
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(a.code);$('copy').textContent=tr('Copied')}catch{getSelection().selectAllChildren($('inviteCode'))}}
+ }catch(e){alert(tr(e.message))}
+}
+Object.assign(words,{'Username already taken':'ഈ പേര് ഉപയോഗത്തിലുണ്ട്','Use a name with letters and no @':'അക്ഷരങ്ങളുള്ള പേര് നൽകുക. @ ഒഴിവാക്കുക.','Username':'ഉപയോക്തൃനാമം','Join delivery group':'വിതരണ ഗ്രൂപ്പിൽ ചേരുക','Join group':'ഗ്രൂപ്പിൽ ചേരുക','Join a group first':'ആദ്യം ഗ്രൂപ്പിൽ ചേരുക','Not connected':'ഗ്രൂപ്പിൽ ചേർന്നിട്ടില്ല'})
+function joinCard(){
+ if(adminCustomer())return `<section><h2>Join delivery group</h2><p>${langText('Customers can enter a group code or scan the supplier’s QR code after signing in.','ലോഗിൻ ചെയ്ത ശേഷം കസ്റ്റമർക്ക് ഗ്രൂപ്പ് കോഡ് നൽകുകയോ വിതരണക്കാരന്റെ QR കോഡ് സ്കാൻ ചെയ്യുകയോ ചെയ്യാം.')}</p>
+ <div class=row><input disabled placeholder="Group code"><button disabled>Join group</button></div></section>`
+
+ return `<section><h2>Join delivery group</h2><p>Scan with your phone camera and type the code here.</p>
+ <form id=joinForm onsubmit="joinDelivery(event)">
+ <label>Group code<input id=groupCode maxlength=10 required autocapitalize=characters autocorrect=off spellcheck=false></label>
+ ${window.MilkDropAndroid||window.BarcodeDetector&&navigator.mediaDevices?'<button type=button onclick="scanCode()">Scan QR</button><video playsinline muted hidden id=videoScan></video>':''}
+ <p id=joinError role=alert></p><button class="primary wide">Join group</button></form></section>`
+}
+async function joinDelivery(e){
+ e.preventDefault()
+ try{
+  S=await api('join',{code:$('groupCode').value})
+  page='Today';render();scrollTo(0,0);toast(langText('Joined ','ചേർന്ന ഗ്രൂപ്പ് · ')+S.areaName)
+ }catch(e){$('joinError').textContent=tr(e.message)}
+}
+function areaBanner(){
+ if(adminCustomer())return `<section class=groupBanner><strong class=personal>${esc(S.areaName)}</strong></section>`
+ if(adminSupplier())return `<section class=groupBanner>
+ <div class=row><b class="personal grow">${esc(S.areaName)}</b><button class=active onclick="groupList()">Delivery groups</button></div>
+ <div class="row groupBtns">${S.adminViews.canInvite?'<button onclick="showInvite()">Generate QR code</button>':''}
+ <button onclick="groupForm('create_group')">+ ${tr('Create delivery group')}</button></div></section>`
+
+ return `<section class=groupBanner><div class=row><b class="personal grow">${esc(S.areaName)}</b>${S.staff?'<button class=active onclick="groupList()">Delivery groups</button>':'<button class=removeCustomer onclick="leaveGroup()">'+tr('Leave delivery group')+'</button>'}</div>
+ ${S.role==='driver'&&page==='Today'?'<div class="row groupBtns"><button onclick="showInvite()">Generate QR code</button><button onclick="groupForm(\'create_group\')">+ '+tr('Create delivery group')+'</button></div>':''}</section>`
+}
+
+Object.assign(words,{'Customer':'കസ്റ്റമർ','Milk supplier':'പാൽ വിതരണക്കാരൻ','Account type':'അക്കൗണ്ട് തരം','Enter a group name':'ഗ്രൂപ്പിന്റെ പേര് നൽകുക','Generate QR code':'QR കോഡ് ഉണ്ടാക്കുക','Create delivery group':'വിതരണ ഗ്രൂപ്പ് സൃഷ്ടിക്കുക','Join delivery group':'വിതരണ ഗ്രൂപ്പിൽ ചേരുക'})
+let signup=false,supplierSignup=false
+function selectType(supplier){
+ const values=['signupName','signupEmail','signupPhone','pw'].map(id=>$(id).value)
+ supplierSignup=supplier;render()
+ ;['signupName','signupEmail','signupPhone','pw'].forEach((id,i)=>$(id).value=values[i])
+}
+const brandDrop=`<svg class="brandDrop" viewBox="0 0 32 40" aria-hidden="true" focusable="false">
+ <path fill="currentColor" d="M14.5 2.2Q16 .2 17.5 2.2C21 7.6 31 17.2 31 24A15 15 0 1 1 1 24C1 17.2 11 7.6 14.5 2.2Z"/>
+ <path fill="var(--on)" d="M4.3 25.1C9 19.8 14.4 25 19 25.5Q24 26.2 27.8 22.4C29 29.7 23.7 36 16 36A11.8 11.8 0 0 1 4.3 25.1Z"/>
+ <path fill="none" stroke="var(--on)" stroke-width="2.6" stroke-linecap="round" d="M7.1 19.6Q8.1 16.9 11.8 12.6"/>
+</svg>`
+function authPage(){
+ page='Today';box.close();box.replaceChildren()
+ root.innerHTML=`<div class=authBar><h1 class=brandTitle>${brandDrop}Milk Drop</h1></div><section class=auth><div class=welcome>${art.replace("xMaxYMax meet","xMidYMax slice")}</div>
+ <div class=authTabs><button class="${signup?'':'active'}" onclick="changeAuth(false)">Sign in</button><button class="${signup?'active':''}" onclick="changeAuth(true)">Sign up</button></div>
+ ${S.registered&&!signup?'<p class=tag>Account created. Sign in to continue.</p>':''}
+ <h2>${signup?'Account type':'Sign in'}</h2>
+ ${signup?`<div class="authTabs types"><button class="${supplierSignup?'':'active'}" onclick="selectType(false)">Customer</button><button class="${supplierSignup?'active':''}" onclick="selectType(true)">Milk supplier</button></div>
+ <p>${supplierSignup?langText('₹100 per month. Create private delivery groups and print QR codes after payment.','മാസം ₹100. പണമടച്ച ശേഷം വിതരണ ഗ്രൂപ്പുകൾ സൃഷ്ടിക്കാം, QR കോഡുകൾ പ്രിന്റ് ചെയ്യാം.'):langText('Start free. Join your supplier after signing in.','ലോഗിൻ ചെയ്ത ശേഷം ഗ്രൂപ്പിൽ ചേരാം. സൗജന്യമായി തുടങ്ങാം.')}</p>`:''}
+ <form id=authForm>
+ ${signup?`<label>Username<input id=signupName autocomplete=name required maxlength=70></label>
+ <label>Email<input id=signupEmail type=email required maxlength=254 autocomplete=email></label><label>Phone number<input type=tel id=signupPhone required maxlength=22 autocomplete=tel placeholder="+91"></label>`:`<label>Username, email or phone<input id=user required autocomplete=username></label>`}
+ <label>Password<input type=password id=pw required maxlength=128 ${signup?'minlength=8 autocomplete=new-password':'autocomplete=current-password'}></label>
+ ${signup?'<small>Use 8 to 128 characters</small>':''}
+ <label><input type=checkbox onchange="pw.type=this.checked?'text':'password'"> Show password</label>
+ <p id=authError role=alert></p><button class="wide primary">${signup?'Create account':'Sign in'}</button></form>${signup&&supplierSignup?'':`<button class="active wide" style="margin-top:12px" onclick="choosePlans()">${planHeading()} · ₹0 – ₹149</button>`}</section>`
+ $('authForm').onsubmit=async e=>{
+   e.preventDefault()
+   const form=e.currentTarget,send=form.querySelector('button.primary')
+   send.disabled=true
+   try{
+     const password=$('pw').value
+     const result=signup?await api('signup',{accountType:supplierSignup?'driver':'customer',name:$('signupName').value,email:$('signupEmail').value,phone:$('signupPhone').value,password}):await api('login',{id:$('user').value,password})
+     signup=false;S=result;render()
+   }catch(err){$('authError').textContent=tr(err.message);send.disabled=false}
+ }
+}
+function changeAuth(on){supplierSignup=false;signup=on;S.registered=false;render()}
+Object.assign(words,{
+ 'News & updates':'വാർത്തകളും അറിയിപ്പുകളും','New update':'പുതിയ അറിയിപ്പ്','Edit update':'അറിയിപ്പ് തിരുത്തുക',
+ 'Title':'തലക്കെട്ട്','Message':'സന്ദേശം','Audience':'ആർക്കെല്ലാം കാണാം','Everyone':'എല്ലാവർക്കും','Staff':'ജീവനക്കാർക്ക്',
+ 'Show through (optional)':'കാണിക്കേണ്ട അവസാന തീയതി (ഐച്ഛികം)','Pin to top':'മുകളിൽ കാണിക്കുക','Save draft':'കരട് സൂക്ഷിക്കുക',
+ 'Publish':'പ്രസിദ്ധീകരിക്കുക','Update':'പുതുക്കുക','Unpublish':'പിൻവലിക്കുക','Delete':'നീക്കുക','Edit':'തിരുത്തുക',
+ 'Delete this update?':'ഈ അറിയിപ്പ് നീക്കണോ?','Published':'പ്രസിദ്ധീകരിച്ചു','Draft':'കരട്','Expired':'കാലാവധി കഴിഞ്ഞു',
+ 'No updates yet.':'ഇതുവരെ അറിയിപ്പുകളില്ല.','All updates':'എല്ലാ അറിയിപ്പുകളും','Back':'തിരികെ',
+ 'Enter a title and message':'തലക്കെട്ടും സന്ദേശവും നൽകുക','Choose today or a future date':'ഇന്നോ ഇനിയുള്ള തീയതിയോ തിരഞ്ഞെടുക്കുക',
+ 'Reload updates and try again':'അറിയിപ്പുകൾ വീണ്ടും തുറന്ന് ശ്രമിക്കുക','Pinned':'മുകളിൽ'
+})
+let posts=[]
+function story(n){
+ return `<article class=story>${n.pinned?'<span class=tag>Pinned</span> ':''}<small>${esc(n.updated)}</small><h2 class=personal dir=auto>${esc(n.subject)}</h2><p class=personal dir=auto>${esc(n.body)}</p></article>`
+}
+function readNews(){modal('News & updates',S.news.map(story).join(''));box.scrollTop=0}
+async function manageNews(){
+ try{const result=await api('news');showPosts(result.items)}catch(e){toast(e.message)}
+}
+function showPosts(items){
+ posts=items
+ modal('News & updates',`<div class="row line"><button onclick="box.close()">Back</button><button class=primary onclick="compose()">+ ${tr('New update')}</button></div>`+
+ (items.map((p,i)=>`<div class=line><span class=tag>${!p.published?'Draft':p.expiry&&p.expiry<S.today?'Expired':'Published'}</span> <small>${p.audience}</small>
+ ${story(p)}<div class=actions><button onclick="compose(${i})">Edit</button>
+ <button onclick="setPost(${i},false)">${p.published?'Unpublish':'Publish'}</button>
+ <button onclick="setPost(${i},true)">Delete</button></div></div>`).join('')||'<p>No updates yet.</p>'))
+ box.scrollTop=0
+}
+function setPost(i,remove){
+ const p=posts[i]
+ if(remove&&!confirm(tr('Delete this update?')))return
+ writePost({...p,postId:p.id,published:!p.published},remove)
+}
+async function writePost(data,remove=false){
+ try{
+   const result=await api(remove?'remove_post':'post',data)
+   showPosts(result.items)
+   await load()
+ }catch(e){$('newsError')?$('newsError').textContent=tr(e.message):alert(tr(e.message))}
+}
+function compose(i){
+ if(i===undefined)posts=[]
+ const p=posts[i]||{}
+ modal(p.id?'Edit update':'New update',`<form id=editor>
+ <label>Title<input id=subject required maxlength=120 dir=auto></label>
+ <label>Message<textarea rows=5 id=bodyText required maxlength=4000 dir=auto></textarea></label>
+ <label>Audience<select id=audience>${['Everyone','Customers','Staff'].map(a=>`<option value="${a}">${a}</option>`).join('')}</select></label>
+ <label>Show through (optional)<input id=expiry type=date></label>
+ <label><input type=checkbox id=pinned> Pin to top</label>
+ <p id=newsError role=alert></p><div class=actions><button type=button onclick="manageNews()">Back</button>
+ ${p.published?'':'<button value=draft>Save draft</button>'}
+ <button class=primary value=publish>${p.published?'Update':'Publish'}</button></div></form>`)
+ box.scrollTop=0
+ $('subject').value=p.subject||'';$('bodyText').value=p.body||'';$('audience').value=p.audience||'Everyone'
+ $('expiry').value=p.expiry||'';$('pinned').checked=!!p.pinned
+ $('editor').onsubmit=async e=>{
+  e.preventDefault()
+  if(!e.submitter||e.submitter.disabled)return
+  const btn=e.submitter;btn.disabled=true
+  await writePost({postId:p.id,revision:p.revision,subject:$('subject').value,body:$('bodyText').value,audience:$('audience').value,expiry:$('expiry').value,pinned:$('pinned').checked,published:btn.value==='publish'})
+  btn.disabled=false
+ }
+}
+
+Object.assign(words,{
+ 'Supplier view':'വിതരണക്കാരൻ','Customer view':'കസ്റ്റമർ',
+ 'Suppliers':'വിതരണക്കാർ','Select customer':'കസ്റ്റമറെ തിരഞ്ഞെടുക്കുക','Select group':'ഗ്രൂപ്പ് തിരഞ്ഞെടുക്കുക',
+ 'Your group':'സ്വന്തം ഗ്രൂപ്പ്','No customers yet':'ഇതുവരെ കസ്റ്റമർമാരില്ല',
+ 'No suppliers yet':'ഇതുവരെ വിതരണക്കാരില്ല','Payment required':'പണം അടയ്ക്കണം',
+ 'Supplier payments are not available yet.':'വിതരണക്കാരുടെ പേയ്‌മെന്റ് ഇപ്പോൾ ലഭ്യമല്ല.',
+ 'Payment not captured. Check payment status before paying again.':'പണമടവ് സ്ഥിരീകരിച്ചിട്ടില്ല. വീണ്ടും അടയ്ക്കുന്നതിന് മുമ്പ് നില പരിശോധിക്കുക.',
+ 'Payment details do not match this order.':'പണമടവ് വിവരങ്ങൾ ഈ ഓർഡറുമായി പൊരുത്തപ്പെടുന്നില്ല.',
+ 'This supplier’s subscription is inactive.':'ഈ വിതരണക്കാരന്റെ പ്ലാൻ സജീവമല്ല.',
+ 'Customer checkout only':'പണമടയ്ക്കാൻ കസ്റ്റമർ ലോഗിൻ വേണം',
+ 'View customer':'കസ്റ്റമർ പേജ്','View supplier':'വിതരണക്കാരന്റെ പേജ്',
+ 'View accounts':'അക്കൗണ്ടുകൾ','Admin · Free':'അഡ്മിൻ · സൗജന്യം'
+})
+function adminSupplier(){return S.role==='admin'&&S.adminViews?.mode==='supplier'}
+function adminCustomer(){return S.role==='admin'&&S.adminViews?.mode==='customer'}
+function groupLabel(area){return S.areas.find(a=>a.id===area)?.name||tr('Not connected')}
+let adminPending=false
+async function openAdminView(mode,area=S.areaId,customerId){
+ if(S.role!=='admin'||!S.adminViews||adminPending)return
+ adminPending=true
+ const old=S
+ try{
+  const result=await api('switch_area',{target:Number(area),customerId,adminView:mode,u:undefined,milk:undefined})
+  if(old.role!==S.role||!S.adminViews)return
+  box.close();S=result;posts=[];page='Today';render();scrollTo(0,0);playTone('Today')
+ }catch(e){toast(e.message)}
+ finally{adminPending=false}
+}
+function selectAdminCustomer(index){
+ const person=S.adminViews.customers[index]
+ if(person)openAdminView('customer',person.area,person.id)
+}
+function adminTabs(){
+ const a=S.adminViews,isCustomer=adminCustomer()
+ const group=S.areas.find(g=>g.id===S.areaId)
+ const icon=path=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`
+ const switcher=isCustomer?
+  (a.customers.length?`<select aria-label="Select customer" onchange="selectAdminCustomer(this.value)"><option disabled ${!S.u?'selected':''}>Select customer</option>${a.customers.map((c,i)=>`<option value="${i}" ${S.u===c.id?'selected':''}>${esc(c.name)} · ${esc(groupLabel(c.area))}</option>`).join('')}</select>`:'<p>No customers yet</p>'):
+  (S.areas.length>1?`<select aria-label="Select group" onchange="openAdminView('supplier',this.value)">${S.areas.map(g=>`<option value="${g.id}" ${S.areaId===g.id?'selected':''}>${esc(g.name)}${g.logins.length?' · '+esc(g.logins[0]):''}</option>`).join('')}</select>`:'')
+ return `<section class="adminSpace">
+ <div class="row"><strong>Admin panel</strong><button class=active onclick="adminPanel()">View accounts</button></div>
+ <div class=adminTabs role=group aria-label="Admin panel">
+ <button aria-pressed="${!isCustomer}" onclick="openAdminView('supplier')">${icon('M2 5h12v12H2z M14 9h4l4 4v4h-8 M6 17a2 2 0 1 0 .01 0 M18 17a2 2 0 1 0 .01 0')}Supplier view</button>
+ <button aria-pressed="${isCustomer}" onclick="openAdminView('customer',S.u?S.areaId:S.adminViews.customers[0]?.area??S.areaId,S.u||S.adminViews.customers[0]?.id)">${icon('M3 10l9-7 9 7v10H3z M9 20v-7h6v7')}Customer view</button>
+ </div>
+ ${switcher}
+ ${!isCustomer&&S.areaId?`<small>${a.owned?tr('Your group'):esc(group?.logins[0]||'')} · ${a.owned?tr('Admin · Free'):S.society.expires?langText('Active through ','കാലാവധി ')+S.society.expires:tr('Payment required')}</small>`:''}
+ </section>`
+}
+function adminDirectory(){
+ const a=S.adminViews
+ return `<h2>Suppliers</h2>${a.suppliers.map(s=>`<div class=line><strong class=personal>${esc(s.name)}</strong><p class=personal>${esc(s.phone)}<br>${esc(s.email)}</p>
+ <small>${s.expires?langText('Active through ','കാലാവധി ')+s.expires:tr('Payment required')}</small>
+ <button class="wide active" onclick="openAdminView('supplier',${s.area})">View supplier</button></div>`).join('')||'<p>No suppliers yet</p>'}
+ <h2>Customers</h2>${a.customers.map((c,i)=>`<div class="row line"><div class=grow><strong class=personal>${esc(c.name)}</strong><br><small>${esc(groupLabel(c.area))}</small><p class=personal>${esc(c.phone||"")}<br>${esc(c.email||"")}</p></div><button class=active onclick="selectAdminCustomer(${i})">View customer</button></div>`).join('')||'<p>No customers yet</p>'}`
+}
+
+
+async function adminPanel(){
+ if(S.role!=='admin')return
+ if(S.adminViews){
+   const controls=adminSupplier()&&S.areaId?'<div class="row"><button class="active" onclick="groupList()">Delivery groups</button><button class="primary" onclick="manageNews()">News & updates</button></div>':''
+   modal('Admin panel',controls+adminDirectory())
+   return
+ }
+ try{
+  const {customers}=await api('admin')
+  if(S.role!=='admin')return
+  modal('Admin panel',`<p class=personal>${esc(S.areaName)}</p><button class="wide active" onclick="groupList()">Delivery groups</button><button class="primary wide" style="margin-top:16px" onclick="manageNews()">News & updates</button><button class="wide active" style="margin-top:8px" onclick="choosePlans()">${planHeading()} · ₹0 – ₹149</button><section class=stats><div><b>${customers.length}</b><small>Customers</small></div><div><b>${customers.filter(c=>c.created).length}</b><small>New registrations</small></div></section>`+
+  customers.map(c=>{
+   const i=Object.keys(S.people).indexOf(c.id)
+   return `<div class=line><b>${esc(c.name)}</b> <span class=tag>${planName(c.tier)}</span><br><small>${c.created||'Existing account'}</small><p class=personal>${esc(c.email)}<br>${esc(c.phone)}</p>${i<0?'':`<button onclick="editContact(${i})">Edit details</button>`}</div>`
+  }).join(''))
+ }catch(err){toast(err.message)}
+}
+const plans=[
+ ['free',0,'Free','സൗജന്യം','Book milk, skip deliveries before the cutoff and check your bill.','പാൽ ബുക്ക് ചെയ്യാം, സമയപരിധിക്കുള്ളിൽ വിതരണം ഒഴിവാക്കാം, ബിൽ പരിശോധിക്കാം.'],
+ ['daily',49,'Daily','ഡെയ്‌ലി','Everything in Free, plus a seven-day chart of the milk delivered to your home.','സൗജന്യ സൗകര്യങ്ങൾക്കൊപ്പം കഴിഞ്ഞ ഏഴ് ദിവസവും വീട്ടിൽ ലഭിച്ച പാലിന്റെ അളവ് ചാർട്ടിൽ കാണാം.'],
+ ['family',99,'Family','ഫാമിലി','All Daily features, plus a comparison of litres and charges with the previous month.','ഡെയ്‌ലി സൗകര്യങ്ങൾക്കൊപ്പം പാലിന്റെ അളവും ചെലവും മുൻമാസവുമായി താരതമ്യം ചെയ്യാം.'],
+ ['plus',149,'Premium','പ്രീമിയം','All Family features, plus a monthly CSV download with daily quantities, charges and payments.','ഫാമിലി സൗകര്യങ്ങൾക്കൊപ്പം ഓരോ ദിവസത്തെയും അളവും ചാർജുകളും അടച്ച തുകയും അടങ്ങിയ മാസബിൽ CSV ആയി ഡൗൺലോഡ് ചെയ്യാം.']
+]
+const langText=(en,mal)=>ml?mal:en
+const planName=id=>plans.find(a=>a[0]===id)?.[ml?3:2]||''
+const planHeading=()=>langText('App plans','ആപ്പ് പ്ലാനുകൾ')
+const planTerms=()=>langText('App access only. Milk and delivery fees are separate. One month, no automatic renewal.','ആപ്പ് ഉപയോഗത്തിനുള്ള നിരക്കാണ്. പാൽവിലയും വിതരണ ഫീസും വേറെ. കാലാവധി ഒരു മാസം. സ്വയം പുതുക്കില്ല.')
+Object.assign(words,{'A plan is already active':'നിലവിൽ ഒരു പ്ലാൻ സജീവമാണ്'})
+function testPlanButton(id,fee,current){
+ const selected=id===current
+ const title=selected?langText('Current plan','നിലവിലെ പ്ലാൻ'):fee?
+  langText('Pay ₹'+fee+' · Test','₹'+fee+' അടയ്ക്കുക · ടെസ്റ്റ്'):langText('Use Free','സൗജന്യ പ്ലാൻ ഉപയോഗിക്കുക')
+ return `<button class="${selected?'active':'primary'} wide" data-plan="${id}" onclick="${selected?'box.close()':"pay('membership','"+id+"')"}">${title}</button>`
+}
+function choosePlans(){
+ const current=S.plan?.tier
+ const quick=S.instantCustomerTest&&current&&!S.staff&&!S.adminViews
+ const blocked=!quick&&current&&current!=='free'
+ const intro=quick?langText('Tap any plan to switch instantly. No money will be charged. You can also try bookings and bill payments.','ഏത് പ്ലാനിലേക്കും ഒറ്റ ക്ലിക്കിൽ മാറാം. പണം ഈടാക്കില്ല. ബുക്കിങ്ങും ബിൽ അടയ്ക്കലും പരീക്ഷിക്കാം.'):planTerms()
+ modal(planHeading(),`<p>${intro}</p>${blocked?`<p class=tag>${langText('Active through','അവസാന ദിവസം')} ${S.plan.expires} · ${langText('Free after expiry','ശേഷം സൗജന്യ പ്ലാൻ')}</p>`:''}
+ <div class=planList>${plans.map(([id,fee,en,mal,desc,mDesc],i)=>`<section class="planCard ${current===id?'chosen':''}">
+ <div class=row><h2>${langText(en,mal)}</h2><b>₹${fee}<small>${langText('/mo','/മാസം')}</small></b></div>
+ <p>${langText(desc,mDesc)}</p>
+ ${quick?testPlanButton(id,fee,current):!current||adminCustomer()?'':blocked?(id===current?`<span class=tag>${langText('Current plan','നിലവിലെ പ്ലാൻ')}</span>`:''):`<button class="${i?'primary':'active'} wide" onclick="${i?'planReview('+i+')':'box.close()'}">${i?langText('Choose '+en,mal+' തിരഞ്ഞെടുക്കുക'):langText('Continue free','സൗജന്യമായി തുടരുക')}</button>`}
+ </section>`).join('')}</div>${S.login?`<button class="wide primary" onclick="box.close()">${langText('Back to sign in or sign up','ലോഗിൻ പേജിലേക്ക് മടങ്ങുക')}</button>`:''}`)
+}
+function planReview(i){
+ const [id,amount,en,mal,desc,mDesc]=plans[i]
+ modal(langText(en,mal)+' · ₹'+amount,`<p>${langText(desc,mDesc)}</p><b>${S.today} – ${S.plan.until}</b><p>${planTerms()}</p>
+ <button class="primary wide" onclick="pay('membership','${id}')">${langText('Pay','അടയ്ക്കുക')} ₹${amount}</button><p><button class=wide onclick="choosePlans()">Back</button></p>`)
+}
+function planBar(){
+ const p=S.plan
+ return `<section class="planBar row"><div><small>${planHeading()}</small><h2>${planName(p.tier)}${p.expires?' · ₹'+plans.find(a=>a[0]===p.tier)[1]:''}</h2>${p.expires?`<small>${langText('Through','അവസാന ദിവസം')} ${p.expires}</small>`:''}</div><button class=active onclick="choosePlans()">${langText('View plans','പ്ലാനുകൾ കാണുക')}</button></section>`
+}
+function benefits(){
+ const p=S.report||S.plan
+ if(!p?.week)return ''
+ const max=Math.max(...p.week.map(w=>w[1]),1)
+ return `<section><h2>${langText('Last 7 days · delivered','കഴിഞ്ഞ 7 ദിവസം · ലഭിച്ച പാൽ')}</h2>
+ <div class=weekly>${p.week.map(([dt,v])=>`<div><b>${v} L</b><i style="height:${3+68*v/max}px"></i><small>${dt.slice(8)}/${dt.slice(5,7)}</small></div>`).join('')}</div>
+ ${p.months?`<h2>${langText('Monthly comparison','മാസക്കണക്ക്')}</h2>${p.months.map(([m,q,v])=>`<div class="row line"><small>${m}</small><b>${q} L</b><b>${S.report?v+langText(" days"," ദിവസം"):"₹"+v}</b></div>`).join('')}`:''}
+ ${p.tier==='plus'?`<button class="wide primary" onclick="downloadBill()">${S.report?langText('Delivery report','വിതരണ റിപ്പോർട്ട്'):langText('Download monthly bill','മാസബിൽ ഡൗൺലോഡ് ചെയ്യുക')} · CSV</button>`:''}</section>`
+}
+function downloadBill(){
+ const rows=S.report?[['Date','Milk type','Delivered litres'],...S.report.breakdown]:[['Service date','Status','Litres','Charge (INR)','Payment (INR)','Milk type'],...S.bill.lines.map((l,i)=>[...l,'',S.bill.milks[i]]),...S.bill.paid.map(([day,amount,label],i)=>[day,label,'','',amount,S.bill.paidMilks[i]||'']),['','Balance due (INR)','',S.bill.due,'','']]
+ const csv=rows.map(row=>row.join(',')).join('\r\n')
+ if(window.MilkDropAndroid){window.MilkDropAndroid.postMessage(JSON.stringify({type:'csv',data:csv}));return}
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}))
+ const a=document.createElement('a');a.href=url;a.download='MilkDrop-'+S.m+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)
+}
+
+Object.assign(words,{News:'വാർത്തകൾ',Chat:'ചാറ്റ്','Add news':'വാർത്ത ചേർക്കുക','My posts':'എന്റെ വാർത്തകൾ','Society plan required':'സൊസൈറ്റി പ്ലാൻ ആവശ്യമാണ്','Send':'അയയ്ക്കുക','Type a message':'സന്ദേശം എഴുതുക','No messages yet.':'സന്ദേശങ്ങളില്ല.','Delivery chat':'വിതരണക്കാരനോട് ചാറ്റ് ചെയ്യുക'})
+function sandboxNotice(){
+ return '<div class="testNote" role="status"><b>'+langText('Razorpay Test Mode','റേസർപേ ടെസ്റ്റ് മോഡ്')+'</b><small>'+langText('Only test payments are accepted. No real money will be charged.','ടെസ്റ്റ് പേയ്‌മെന്റുകൾ മാത്രം. യഥാർഥ പണം ഈടാക്കില്ല.')+'</small></div>'
+}
+function instantNotice(active=false){
+ return `<div class=testNote role=status><b>${active?langText('Supplier test plan active','ടെസ്റ്റ് പ്ലാൻ സജീവമാണ്'):langText('Test Mode · One tap','ടെസ്റ്റ് മോഡ് · ഒറ്റ ക്ലിക്ക്')}</b>
+ <small>${active?langText('No money was charged.','പണം ഈടാക്കിയിട്ടില്ല.'):langText('Tap ₹100 to activate one month of supplier access. No money will be charged.','ഒരു മാസത്തേക്ക് വിതരണക്കാരന്റെ പ്ലാൻ സജീവമാക്കാൻ ₹100 അമർത്തുക. പണം ഈടാക്കില്ല.')}</small></div>`
+}
+function supplierButtonText(){
+ return S.instantSupplierTest?langText('Pay ₹100 · Test','₹100 അടയ്ക്കുക · ടെസ്റ്റ്'):S.supplierTestMode?langText('Test ₹100 checkout','₹100 ടെസ്റ്റ് പേയ്‌മെന്റ്'):langText('Pay ₹100','₹100 അടയ്ക്കുക')
+}
+function supplierCheckout(){
+ if(S.supplierReady===false)return `<div class=testNote role=status>
+ <b>${langText('Supplier checkout is offline','വിതരണക്കാരുടെ പേയ്‌മെന്റ് ഇപ്പോൾ ലഭ്യമല്ല')}</b>
+ <small>${langText('Your plan is still locked. Check again when the payment service is connected.','പ്ലാൻ സജീവമായിട്ടില്ല. പേയ്‌മെന്റ് സേവനം ലഭ്യമാകുമ്പോൾ വീണ്ടും പരിശോധിക്കുക.')}</small>
+ </div>
+ <button class="wide active" onclick="refreshCheckout(this)">${langText('Check again','വീണ്ടും പരിശോധിക്കുക')}</button>`
+ return (S.instantSupplierTest?instantNotice():S.supplierTestMode?sandboxNotice():'')+`<button class="primary wide" id=supplierPay onclick="pay('society')">${supplierButtonText()}</button>`
+}
+async function refreshCheckout(button){
+ button.disabled=true
+ button.textContent=langText('Checking…','പരിശോധിക്കുന്നു…')
+ const previous=S
+ try{
+  const next=await api('view')
+  if(previous!==S)return
+  S=next;render()
+  if(next.supplierReady===false)toast(langText('Checkout is still offline. No payment was taken.','പേയ്‌മെന്റ് ഇപ്പോഴും ലഭ്യമല്ല. പണം ഈടാക്കിയിട്ടില്ല.'))
+ }catch(e){toast(e.message)}
+ finally{button.disabled=false;button.textContent=langText('Check again','വീണ്ടും പരിശോധിക്കുക')}
+}
+function societyPage(){
+ page='Today'
+ root.innerHTML=`<header><strong>${brandDrop}Milk Drop</strong><button onclick="load('logout')">Sign out</button></header><h1>${S.solo?langText('Supplier plan','വിതരണക്കാരന്റെ പ്ലാൻ'):langText('Society plan','സൊസൈറ്റി പ്ലാൻ')}</h1>
+ <section class=auth><div class=welcome>${art}</div></section>
+ <section class=planCard><h2>${S.solo?tr('Milk supplier'):langText('Owner + delivery staff','ഉടമയും വിതരണക്കാരനും')}</h2><div class=num>₹100 <span>${langText('/ month','/ മാസം')}</span></div>
+ <p>${S.solo?langText('All delivery groups, QR codes, individual chats, news and reports are included.','എല്ലാ വിതരണ ഗ്രൂപ്പുകളും QR കോഡുകളും വ്യക്തിഗത ചാറ്റും വാർത്തകളും റിപ്പോർട്ടുകളും ഉൾപ്പെടുന്നു.'):langText('One payment covers the society owner and delivery staff. Includes delivery tools, news publishing, weekly and monthly reports and CSV downloads. Only the delivery person chats with customers.','ഒരു അടവിൽ ഉടമയ്ക്കും വിതരണക്കാരനും പ്രവേശനം ലഭിക്കും. പാൽവിതരണം, വാർത്തകൾ പ്രസിദ്ധീകരിക്കൽ, ആഴ്ചയിലെയും മാസത്തിലെയും കണക്ക്, CSV ഡൗൺലോഡ് എന്നിവ ഉൾപ്പെടുന്നു. വിതരണക്കാരന് മാത്രം കസ്റ്റമർമാരോട് ചാറ്റ് ചെയ്യാം.')}</p>
+ <p>${S.today} – ${S.plan.until} · ${langText('Renew manually','സ്വയം പുതുക്കില്ല')}</p>
+ ${S.instantSupplierTest?'':'<p>'+langText('Payment must be verified before you can create QR codes or access customers.','പണമടവ് സ്ഥിരീകരിച്ച ശേഷമേ QR കോഡ് സൃഷ്ടിക്കാനും കസ്റ്റമർ വിവരങ്ങൾ കാണാനും കഴിയൂ.')+'</p>'}
+ ${supplierCheckout()}
+ ${S.demo?`<p>${langText('Demo checkout only','ഇത് പരീക്ഷണ പേയ്‌മെന്റാണ്')}</p>`:''}</section>`
+}
+function unreadCount(){return (S.peers||[]).reduce((n,p)=>n+p.unread,0)}
+function chatButton(){
+ return `<div class=chatbar><button class="active wide" onclick="startChat()"><svg width=21 height=21 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linejoin=round><path d="M21 12a9 9 0 0 1-13 8L3 21l1-5A9 9 0 1 1 21 12ZM8 10h8M8 14h5"/></svg> <span>${S.staff?'Chat':'Delivery chat'}</span> <b id=unread>${unreadCount()||''}</b></button></div>`
+}
+let chatVersion=0
+setInterval(async()=>{
+ const el=$('inbox')
+ if(!el||!box.open||document.visibilityState!=='visible')return
+ try{
+  const r=await api('inbox')
+  if(!el.isConnected||!box.open||!r.peers)return
+  if(JSON.stringify(S.peers)!==JSON.stringify(r.peers)){
+   notifyChanges({...S,peers:r.peers})
+   S.peers=r.peers
+   el.innerHTML=inboxList()
+   if($('unread'))$('unread').textContent=unreadCount()||''
+  }
+ }catch(e){if(el.isConnected)el.textContent=tr(e.message)}
+},4000)
+function inboxList(){
+ return S.peers.map((p,i)=>`<button class="row wide chatname" onclick="openThread(${i})"><span class=personal>${esc(p.label)}</span><small>${p.unread?'● '+p.unread:'›'}</small></button>`).join('')
+}
+function startChat(){
+ if(!S.staff)return openThread(0)
+ chatVersion++
+ modal('Chat','<p class=personal>'+esc(S.areaName)+'</p><div id=inbox>'+inboxList()+'</div>')
+}
+function openThread(i){
+ const person=S.peers[i],version=++chatVersion
+ if(!person)return
+ modal(S.staff?esc(person.label):'Delivery chat',`<p class=personal>${esc(S.areaName)}${S.staff?'':' · '+esc(person.label)}</p>${S.staff?'<button onclick="startChat()">Back</button>':''}
+ <div id=messages role=log aria-live=polite></div>
+ <form id=messageForm class=row><textarea id=draft rows=2 placeholder="Type a message" maxlength=1200 required dir=auto></textarea><button class=primary>Send</button></form><small id=chatError></small>`)
+ const pane=$('messages'),input=$('draft'),btn=$('messageForm').querySelector('button')
+ let last=-1,pending=0,lastSeq=null
+ async function refresh(send=false){
+  const text=input.value.trim()
+  if(send&&!text)return
+  if(send)btn.disabled=true
+  const round=++pending
+  try{
+   const r=await api(send?'send':'chat',{peer:person.id,...(send?{text}:{})})
+   if(!pane.isConnected||!box.open||version!==chatVersion||round!==pending)return
+   if(!r.messages){box.close();load();return}
+   if(send&&text===input.value.trim())input.value=''
+   $('chatError').textContent=''
+   S.peers=r.peers
+   if($('unread'))$('unread').textContent=unreadCount()||''
+   const seq=r.messages[r.messages.length-1]?.seq
+   if(last===r.messages.length&&lastSeq===seq)return
+   lastSeq=seq
+   const stick=last<0||send||pane.scrollHeight-pane.clientHeight-pane.scrollTop<70
+   if(last>=0&&r.messages.slice(last===r.messages.length?-1:last).some(msg=>msg.sender!==S.role))playTone('message')
+   last=r.messages.length
+   pane.innerHTML=r.messages.map(m=>`<div class="bubble ${m.sender===S.role?'mine':''}"><div dir=auto>${esc(m.text)}</div><small>${esc(m.time)} IST</small></div>`).join('')||'<p>'+tr('No messages yet.')+'</p>'
+   if(stick)pane.scrollTop=pane.scrollHeight
+  }catch(e){if(pane.isConnected)$('chatError').textContent=tr(e.message)}
+  finally{if(send)btn.disabled=false}
+ }
+ $('messageForm').onsubmit=e=>{e.preventDefault();if(!btn.disabled)refresh(true)}
+ refresh()
+ const interval=setInterval(()=>{
+  if(!pane.isConnected||!box.open||version!==chatVersion){clearInterval(interval);return}
+  if(!btn.disabled&&document.visibilityState==='visible')refresh()
+ },3000)
+}
+box.addEventListener('close',()=>{if(!box.open){chatVersion++;box.replaceChildren()}})
+function newsPage(){
+ return `<section>${S.news.map(story).join('')||'<p>No updates yet.</p>'}
+ ${S.staff&&!S.switch&&(!adminSupplier()||S.areaId)?`<div class="newsTools"><button class="primary wide" onclick="compose()">+ ${tr('Add news')}</button><button class=wide onclick="manageNews()">${S.role==='admin'?'News & updates':'My posts'}</button></div>`:''}</section>`
+}
+
+const milkKinds=['cow','goat','buffalo']
+function milkName(k){
+ const names={cow:['Cow milk','പശുവിൻപാൽ'],goat:['Goat milk','ആട്ടിൻപാൽ'],buffalo:['Buffalo milk','എരുമപ്പാൽ']}
+ return names[k]?langText(...names[k]):''
+}
+function milkIcon(k){
+ const face=k==='goat'?goatFace:k==='buffalo'?buffaloFace:cowFace
+ return `<svg style="--coat:#293b3c" viewBox="-35 -18 102 85" aria-hidden="true" focusable="false">${face}</svg>`
+}
+function milkPicker(){
+ const manage=S.role==='driver'||S.role==='farm'||(adminSupplier()&&S.areaId)
+ return `<section class=milkSelect><div class=row><h2>${S.staff?langText('Milk supply','പാൽ വിതരണം'):langText('Choose milk','പാൽ തിരഞ്ഞെടുക്കുക')}</h2>
+ ${manage?`<button class=active onclick="supplyForm()">${langText('Edit supply','ഇനങ്ങൾ മാറ്റുക')}</button>`:''}</div>
+ <div class=milkGrid>${S.available.map(k=>`<button data-milk="${k}" aria-pressed="${k===S.milk}" onclick="chooseMilk(this)">${milkIcon(k)}<span>${milkName(k)}</span>${S.pendingMilk?.[k]&&page==='Today'?`<span class=amountTag>${S.pendingMilk[k]} L</span>`:''}</button>`).join('')}</div>
+ ${!S.offered.includes(S.milk)?'<small>'+langText('Previous bookings only. New orders are closed.','പഴയ ബുക്കിങ്ങുകൾ മാത്രം. പുതിയ ഓർഡറുകൾ ലഭ്യമല്ല.')+'</small>':''}</section>`
+}
+let milkRequest=0
+async function chooseMilk(button){
+ const milk=button.dataset.milk
+ playTone(milk)
+ if(!reduced.matches)button.querySelector('svg').animate([{transform:'rotate(-9deg)'},{transform:'translateY(-4px) rotate(9deg)'},{transform:'rotate(0)'}],{duration:330})
+ if(milk===S.milk){milkRequest++;return}
+ const old=S,request=++milkRequest
+ try{
+  const next=await api('view',{milk})
+  if(old!==S||request!==milkRequest)return
+  S=next;render()
+  const face=root.querySelector('[aria-pressed=true][data-milk] svg')
+  if(face&&!reduced.matches)face.animate([{transform:'scale(.8)'},{transform:'scale(1.22) rotate(6deg)'},{transform:'scale(1.1)'}],{duration:360})
+ }catch(e){toast(e.message)}
+}
+function supplyForm(){
+ modal(langText('Milk you supply','വിതരണം ചെയ്യുന്ന പാൽ'),`<p class=personal>${esc(S.areaName)}</p>
+ <p>${langText('Choose one or more types for this group. Existing bookings stay active.','ഈ ഗ്രൂപ്പിലേക്ക് ഒന്നോ അതിലധികമോ ഇനങ്ങൾ തിരഞ്ഞെടുക്കാം. നിലവിലെ ബുക്കിങ്ങുകൾ തുടരും.')}</p>
+ <form id=supplyForm>${milkKinds.map(k=>`<label class=milkOption>${milkIcon(k)}${milkName(k)}<input type=checkbox name=milk value="${k}" ${S.offered.includes(k)?'checked':''}></label>`).join('')}
+ <p id=supplyError role=alert></p><button class="primary wide">${langText('Save milk types','സേവ് ചെയ്യുക')}</button></form>`)
+ $('supplyForm').onsubmit=async e=>{
+  e.preventDefault()
+  const offered=new FormData(e.currentTarget).getAll('milk')
+  if(!offered.length){$('supplyError').textContent=tr('Select at least one milk type');return}
+  const btn=e.submitter;btn.disabled=true
+  try{S=await api('offer_milk',{offered});box.close();render();toast('Saved successfully')}
+  catch(err){if($('supplyError'))$('supplyError').textContent=tr(err.message);btn.disabled=false}
+ }
+}
+Object.assign(words,{'Select at least one milk type':'ഒരു ഇനമെങ്കിലും തിരഞ്ഞെടുക്കുക','Milk type unavailable':'ഈ ഇനം ഇപ്പോൾ ലഭ്യമല്ല','Each household can reserve each milk type once per date, including skipped dates.':'ഒരു വീട്ടിലേക്ക് ഓരോ ഇനവും ദിവസത്തിൽ ഒരിക്കൽ മാത്രം ബുക്ക് ചെയ്യാം. ഒഴിവാക്കിയ ദിവസങ്ങൾക്കും ഇത് ബാധകമാണ്.'})
+
+function draw(){
+if(S.login)return authPage()
+if(S.locked){box.close();return societyPage()}
+let {d,today,people,role,u,stock,left,rows,bill,m,first,fee,rate,cut}=S,f=S.staff,r=rows[u],list=Object.entries(rows),active=list.filter(([k,v])=>['Pending','Delivered'].includes(v.status)),sum=k=>active.reduce((a,[i,v])=>a+v[k],0),short=sum('q')-sum('a'),options=sel=>Object.keys(people).map(k=>`<option value="${esc(k)}" ${sel==k?'selected':''}>${nameOf(k)}</option>`).join('')
+let html=`<header><strong>${brandDrop}Milk Drop</strong>${S.switch?`<select aria-label="Demo account" onchange="page='Today';load('view',{role:this.value,u:this.value=='farm'?'a':this.value,d:undefined,m:undefined})"><option value=farm>Farmer · Demo</option>${options(role)}</select>`:`<button onclick="load('logout')">Sign out</button>`}</header>${S.switch?'':'<small>'+esc(({farm:'Society owner',admin:'App admin',driver:'Delivery staff'})[role]||people[u])+'</small><br>'}<h1>${page=='Today'?(f?'Farm dashboard':'My delivery'):page}</h1>`
+if(S.instantCustomerTest&&!S.staff&&!S.adminViews)html+='<div class=testNote role=status><b>'+langText('Test Mode · '+planName(S.plan.tier),'ടെസ്റ്റ് മോഡ് · '+planName(S.plan.tier))+'</b><small>'+langText('Tap once to approve a test payment. No money will be charged.','ഒറ്റ ക്ലിക്കിൽ ടെസ്റ്റ് പേയ്‌മെന്റ് പൂർത്തിയാക്കാം. പണം ഈടാക്കില്ല.')+'</small></div>'
+else if(S.instantSupplierTest&&(role==='driver'||role==='farm'))html+=instantNotice(true)
+else if(S.instantSupplierTest&&adminSupplier())html+='<div class=testNote>'+langText('Supplier Test Mode · ₹0 collected for one-tap plans','വിതരണക്കാരുടെ ടെസ്റ്റ് മോഡ് · ഒറ്റ ക്ലിക്ക് പ്ലാനുകൾക്ക് പണം ഈടാക്കില്ല')+'</div>'
+else if(S.supplierTestMode&&(role==='driver'||role==='farm'||adminSupplier())||!S.staff&&!S.adminViews&&S.demo===false)html+=sandboxNotice()
+if(S.adminViews&&role==='admin')html+=adminTabs()
+else if(role=='admin')html+='<div style="clear:both;padding-top:12px"><button class="wide active" onclick="adminPanel()">Admin panel</button></div>'
+if(S.unlinked&&role==='driver'&&page==='Today')html+='<section><h2>'+tr('Create delivery group')+'</h2><p>Start your delivery area and invite customers with its own QR code.</p><button class=primary onclick="groupForm(\'create_group\')">'+tr('Create delivery group')+'</button></section>'
+if(S.unlinked&&role!=='driver'&&['Today','Bookings','News'].includes(page))html+=joinCard()
+if(!S.switch&&!S.unlinked&&page!=='Today')html+=areaBanner()
+if(!S.unlinked&&S.available&&['Today','Bookings'].includes(page))html+=milkPicker()
+if(S.peers?.length&&page!=='Today')html+=chatButton()
+if(S.unlinked&&page==='Today')html+='<section class="auth"><div class="welcome">'+art+'</div></section>'
+if(f&&page!=='Today'&&!Object.keys(people).length)html+='<section><h2>No households yet</h2><p>Customers join with the group code.</p></section>'
+if(page=='News'&&!S.unlinked)html+=newsPage()
+let datebar=`<div class=date><button onclick="day(shift(S.d,-1))">‹</button><input aria-label="Delivery date" type=date value="${d}" onchange="if(this.value)day(this.value)"><button onclick="day(shift(S.d,1))">›</button>${d!=today?`<button onclick="day(S.today)">Today</button>`:''}</div>`
+let policy=`Opt out before ${cut}:00 IST the previous day. After the cutoff, advance booking fees are non-refundable. Late cancellations and no-shows cost the full booked amount, including the fee.`
+if(role=='driver'&&!S.solo&&page=='Billing')page='Today'
+if(page=='Contacts'&&!S.staff&&!S.switch&&!S.adminViews)html+='<p>Use the registered number and password to sign in.</p>'
+if(page=='Contacts'&&adminCustomer()&&!S.u)html+='<section>No customers yet</section>'
+if(page=='Contacts')html+=(S.switch?'<p>Personal details are disabled in the public demo.</p>':'')+Object.keys(people).map((id,i)=>'<section>'+contact(i)+'</section>').join('')
+if(page=='Today'&&!S.unlinked){
+html+=datebar+`<section class=hero>${art}<div><b>${f?'Available stock':'My allocation'}</b><div class=num>${stock==null?'—':f?left:r?.a||0} <span>L</span></div>${f?((role=='driver'&&!S.solo||adminSupplier()&&!S.areaId)?'':d<=today?`<button class=primary onclick="yieldForm()">${stock==null?'+ Log':'Edit'} yield</button>`:'Awaiting yield'):r?'<span class=deliveryStatus>'+esc(r.status)+'</span>':`<button class=primary onclick="go('Bookings')">Book milk</button>`}</div></section>`
+if(!S.switch)html+=areaBanner()
+if(S.peers?.length)html+=chatButton()
+if(f&&!Object.keys(people).length)html+='<section><h2>No households yet</h2><p>Customers join with the group code.</p></section>'
+if(S.news?.length)html+=`<section class=bulletin><div class=row><b>News & updates</b><button onclick="readNews()">All updates</button></div>${story(S.news[0])}</section>`
+if(f){
+html+=`<section class=stats>${[['Morning yield',stock??'—'],['Demand',sum('q')],['Allocated',sum('a')]].map(([l,v])=>`<div><b>${v} L</b><small>${l}</small></div>`).join('')}</section>${stock!=null&&short?`<p class=warn>${short} L short of requests. Tap a household to adjust.</p>`:''}<section><div class=row><h2>Delivery round</h2><span class=tag>${active.filter(([k,v])=>v.status=='Delivered').length} / ${active.length} delivered</span></div>${list.map(([k,v],i)=>`<div class="row line"><div class=avatar>${nameOf(k).split(' ').slice(0,2).map(w=>w[0]).join('')}</div><div class=grow><b>${nameOf(k).split(' · ')[0]}</b><br><small>${v.sub?'Monthly':'Pre-booked'} · ${v.status}</small></div><b class="${stock!=null&&v.a<v.q&&v.status=='Pending'?'warn':''}">${v.a} / ${v.q} L</b><button aria-label="Manage delivery" onclick="manage(${i})">›</button></div>`).join('')||'<p>No bookings for this date.</p>'}</section>`
+}else if(u)html+=`<section><h2>${nameOf(u)}</h2><p>${r?(r.sub?'Monthly':'Pre-booked')+' · '+r.q+' L requested':'No booking for this day.'} ${stock==null?'Yield has yet to be logged.':''}</p>${r?.status=='Pending'&&d>=today?`<button onclick="skip()">No delivery / Opt out</button>`:''}</section><p>${policy}</p>`
+}
+if(page=='Today'&&S.report&&!S.adminViews)html+=`<section><h2>${role==='admin'?langText('Admin · Free','അഡ്മിൻ · സൗജന്യം'):langText('Society · ₹100/month','സൊസൈറ്റി · ₹100/മാസം')}</h2><p>${langText('Society access','സൊസൈറ്റി അംഗത്വം')} · ${S.society.expires||langText('Inactive','സജീവമല്ല')}</p><input aria-label="Month" type=month value="${m}" onchange="if(this.value)load('view',{m:this.value})"></section>`+benefits()
+if(page==='Today'&&adminSupplier())html+=`<section><h2>Admin · Free</h2><input aria-label="Month" type=month value="${m}" onchange="if(this.value)load('view',{m:this.value})"></section>`+benefits()
+if(!f&&['Today','Bookings','Billing'].includes(page))html+=planBar()
+if(page=='Billing'&&!f){
+ html+=benefits()
+ if(S.plan.history.length)html+='<section><h2>'+langText('App plan payments','ആപ്പ് പ്ലാൻ അടവുകൾ')+'</h2>'+S.plan.history.slice().reverse().map(r=>`<div class="row line"><span>${planName(r.tier)}<br><small>${r.start} – ${r.end}</small></span><b>₹${r.paid}</b></div>`).join('')+'</section>'
+}
+if(page=='Bookings'&&!S.unlinked&&(!f||u))html+=`<section>${f?`<select onchange="load('view',{u:this.value})">${options(u)}</select>`:!S.offered.includes(S.milk)?`<p>${milkName(S.milk)} · ${langText('Bookings closed','ബുക്കിങ് ലഭ്യമല്ല')}</p>`:`<h2>Reserve milk</h2><b>${milkName(S.milk)}</b><p>₹${rate}/L + ₹${fee} per delivery</p><button class=primary onclick="book(true)">${langText('Monthly milk booking','മാസത്തേക്കുള്ള പാൽ ബുക്കിങ്')}</button> <button onclick="book(false)">One day</button>`}</section><section><h2>Upcoming deliveries</h2>${S.upcoming.map(([dt,q,sub])=>`<div class="row line"><div>${dt}<br><small>${sub?'Monthly':'Pre-booked'}</small></div><b>${q} L</b><button onclick="page='Today';day('${dt}')">View</button></div>`).join('')||'<p>No scheduled deliveries.</p>'}</section>`
+if(page=='Billing'&&(!f||u)&&(!adminCustomer()||u))html+=`<section>${f?`<select onchange="load('view',{u:this.value})">${options(u)}</select>`:nameOf(u)}<p><input type=month value="${m}" onchange="if(this.value)load('view',{m:this.value})"></p><small>${bill.due<0?'Account credit':'Balance due'}</small><div class=num>₹${Math.abs(bill.due)}</div><p>${bill.lines.reduce((a,l)=>a+l[2],0)} L delivered · ₹${bill.paid.reduce((a,l)=>a+l[1],0)} paid</p>${!f&&S.unlinked&&bill.due>0?'<p>'+langText('Contact your previous supplier to settle this balance.','ഈ തുക തീർക്കാൻ മുൻ വിതരണക്കാരനെ ബന്ധപ്പെടുക.')+'</p>':!f&&!adminCustomer()&&bill.due>0?`<button class=primary onclick="pay('bill')">${S.instantCustomerTest?testPayLabel(bill.due):"Pay with UPI or card"}</button>`:''}</section><section><h2>Monthly charges</h2>${bill.lines.map(([dt,status,q,a],i)=>`<div class="row line"><small>${dt}<br>${milkName(bill.milks[i])}<br>${status}</small>${q} L<b>₹${a}</b></div>`).join('')||'<p>No charges.</p>'}</section><section><h2>Payments by service date</h2>${bill.paid.map(([dt,a,l],i)=>`<div class="row line"><small>${dt} · ${l}${bill.paidMilks[i]?' · '+milkName(bill.paidMilks[i]):''}</small>₹${a}</div>`).join('')}</section>`
+if(page=='Policy')html+=`<section><h2>Cancellation & refunds</h2><p>${policy}</p><p>Timely skips reverse the entire charge. Short deliveries are billed by actual litres. Zero supply incurs no fee. Excess payments appear as credit for that service month. Contact the farmer to arrange a manual refund.</p><h2>Bookings</h2><p>₹${rate} per litre plus ₹${fee} per day. Single bookings require the fee upfront. Pay remaining milk charges at month end. Monthly plans prepay all deliveries for as many days as the starting month contains. Renew manually. ${langText('Each household can reserve each milk type once per date, including skipped dates.','ഓരോ ഇനത്തിനും ഒരു ദിവസം ഒരു ബുക്കിങ് മാത്രം. ഒഴിവാക്കിയ ദിവസങ്ങൾക്കും ഇത് ബാധകമാണ്.')}</p><p>Subscriptions receive priority, then one-day reservations, in booking order within each group. Farmer adjustments take precedence.</p></section>`
+root.innerHTML=html+`<nav>${Object.entries({...icons,Contacts:'M12 22S4 14 4 9A8 8 0 1 1 20 9Q20 14 12 22ZM15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9'}).filter(([p])=>role!='driver'||S.solo||p!='Billing').map(([p,path])=>`<button class="${p==page?'active':''}" onclick="go('${p}')"><svg width=22 height=22 viewBox="0 0 24 24" stroke=currentColor stroke-width=1.8 fill=none stroke-linejoin=round stroke-linecap=round><path d="${path}"/></svg>${p}</button>`).join('')}</nav>`
+}
+function milkLabel(){return `<b class=milkOrder>${milkIcon(S.milk)}${milkName(S.milk)}</b>`}
+function qty(n){return `<label>Litres<input id=qtyInput type=number min=0 step=.5 value="${n}" inputmode=decimal></label>`}
+function yieldForm(){modal('Morning yield',milkLabel()+qty(S.stock??0)+`<button class="primary wide" onclick="save('yield',{q:qtyInput.value})">Save & allocate</button>`)}
+function manage(i){
+let [u,r]=Object.entries(S.rows)[i];window.selected=u
+modal(nameOf(u),milkLabel()+contact(Object.keys(S.people).indexOf(u),true)+`<p>Requested ${r.q} L · Allocated ${r.a} L · ${r.status}</p>`+(r.status=='Pending'&&S.stock!=null?qty(r.a)+`<button class="primary wide" onclick="save('Delivered',{u:selected,q:qtyInput.value})">Record delivered litres</button><p ${S.role=="driver"&&!S.solo?"hidden":""}><button onclick="save('adjust',{u:selected,q:qtyInput.value})">Set allocation</button> <button onclick="save('adjust',{u:selected,auto:true})">Reset to auto</button></p><button onclick="if(confirm(tr('Charge full booking?')))save('No-show',{u:selected})">Mark no-show</button><p>Record zero delivered for unavailable milk. Completed entries are final.</p>`:'<p>Only pending deliveries with logged yield can be edited.</p>'))
+}
+function skip(){modal('Skip '+S.d+'?',milkLabel()+`<p>${S.d<S.first?'Late cancellation. The booking fee is non-refundable. You will be charged ₹'+(S.rate*S.rows[S.u].q+S.fee)+' in full.':'No charge. Any advance becomes a credit.'}</p><button class=primary onclick="save('skip',{})">Confirm opt-out</button>`)}
+function testPayLabel(amount){
+ return langText('Pay ₹'+amount+' · Test','₹'+amount+' അടയ്ക്കുക · ടെസ്റ്റ്')
+}
+Object.assign(words,{'Test · Monthly advance':'ടെസ്റ്റ് · മാസമുൻകൂർ തുക','Test · Settlement':'ടെസ്റ്റ് · ബിൽ അടവ്','Test · Booking fee':'ടെസ്റ്റ് · ബുക്കിങ് ഫീസ്'})
+function book(sub){
+modal(sub?'Monthly subscription':'Pre-book milk',milkLabel()+`<label>First delivery<input type=date id=startDate min="${S.first}" value="${S.d>S.first?S.d:S.first}"></label>`+qty(1)+`<p id=quote></p><p>Cancel before ${S.cut}:00 IST the previous day. Later cancellations and no-shows are fully chargeable. The booking fee is then non-refundable.</p><button class="primary wide" onclick="pay('${sub?'month':'single'}')">Continue to payment</button>`)
+function update(){
+let dt=startDate.value,n=sub?new Date(Date.UTC(+dt.slice(0,4),+dt.slice(5,7),0)).getUTCDate():1
+quote.textContent=dt?(sub?n+' daily deliveries through '+shift(dt,n-1)+' · ₹'+n*(qtyInput.value*S.rate+S.fee)+' upfront':'₹'+S.fee+' upfront + ₹'+qtyInput.value*S.rate+' on delivery') : 'Select date';localize(quote)
+if(S.instantCustomerTest){
+ const button=box.querySelector('button.primary'),q=Number(qtyInput.value)
+ button.disabled=!dt||dt<S.first||q<=0||q>50||!Number.isInteger(q*2)
+ button.textContent=button.disabled?langText('Check date and litres','തീയതിയും അളവും പരിശോധിക്കുക'):testPayLabel(sub?n*(q*S.rate+S.fee):S.fee)
+}
+}
+startDate.oninput=qtyInput.oninput=update;update()
+if(adminCustomer()){const button=box.querySelector('button.primary');button.disabled=true;button.textContent=tr('Customer checkout only')}
+}
+let openingCheckout=false,confirming=false,activeCheckout=null
+function checkoutBusy(){return !!(openingCheckout||confirming||activeCheckout)}
+function checkoutProgress(){
+ const button=$('supplierPay')
+ if(!button)return
+ button.disabled=checkoutBusy()
+ button.setAttribute('aria-busy',String(button.disabled))
+ button.textContent=button.disabled&&S.instantSupplierTest?langText('Activating…','സജീവമാക്കുന്നു…'):
+  confirming?langText('Verifying payment…','പണമടവ് പരിശോധിക്കുന്നു…'):
+  button.disabled?langText('Opening Razorpay…','റേസർപേ തുറക്കുന്നു…'):
+  supplierButtonText()
+}
+function closeCheckout(){
+ if(activeCheckout){activeCheckout.close();return true}
+ return openingCheckout||confirming
+}
+async function ensureRazorpay(){
+ if(window.Razorpay)return
+ await new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  const failed=()=>{clearTimeout(timeout);script.remove();reject(Error('Checkout unavailable'))}
+  const timeout=setTimeout(failed,18000)
+  script.src='https://checkout.razorpay.com/v1/checkout.js'
+  script.onload=()=>{clearTimeout(timeout);if(window.Razorpay)resolve();else failed()}
+  script.onerror=failed
+  document.head.append(script)
+ })
+}
+function paymentKey(){return 'milkdrop.receipt.'+S.areaId+'.'+S.role}
+function clearReceipt(key){try{sessionStorage.removeItem(key)}catch{}}
+function savedReceipt(){
+ if(S.instantCustomerTest||S.staff&&S.instantSupplierTest)return null
+ try{return JSON.parse(sessionStorage.getItem(paymentKey()))}catch{return null}
+}
+function paymentRetry(receipt,message){
+ modal(langText('Check payment','പണമടവ് പരിശോധിക്കുക'),
+  '<p>'+esc(tr(message))+'</p><p class=personal>'+esc(receipt.pid)+'</p><p>'+
+  langText('Keep this payment ID. Checking again will not charge you.','ഈ പേയ്‌മെന്റ് ഐഡി സൂക്ഷിക്കുക. വീണ്ടും പരിശോധിച്ചാൽ പണം ഈടാക്കില്ല.')+
+  '</p><button class="primary wide" id=checkReceipt>'+langText('Check payment status','പണമടവ് പരിശോധിക്കുക')+'</button>')
+ $('checkReceipt').onclick=()=>finish(receipt)
+}
+async function pay(kind,tier){
+ if(S.adminViews){toast(tr('Customer checkout only'));return}
+ if(checkoutBusy())return
+ if(kind==='membership'&&S.instantCustomerTest){
+  const key=paymentKey()
+  openingCheckout=true
+  const buttons=box.querySelectorAll('button[data-plan]')
+  buttons.forEach(b=>b.disabled=true)
+  const chosen=Array.from(buttons).find(b=>b.dataset.plan===tier)
+  const label=chosen?.textContent
+  if(chosen)chosen.textContent=langText('Activating…','സജീവമാക്കുന്നു…')
+  try{
+   const result=await api('order',{kind,tier,quickPlan:true})
+   if(key!==paymentKey())return
+   if(result.login){box.close();S=result;render();return}
+   if(!result.testActivated||!result.instantCustomerTest||result.plan?.tier!==tier)throw Error(tr('Reload the app'))
+   box.close();S=result;render();playTone('paid')
+   toast(langText(planName(tier)+' active. No charge.',planName(tier)+' സജീവമായി. പണം ഈടാക്കിയിട്ടില്ല.'))
+  }catch(e){box.close();toast(e.message)}
+  finally{
+   openingCheckout=false
+   buttons.forEach(b=>b.disabled=false)
+   if(chosen)chosen.textContent=label
+  }
+  return
+ }
+ const receipt=savedReceipt()
+ if(receipt)return paymentRetry(receipt,langText('Please verify your previous payment first.','ആദ്യം മുൻ പണമടവ് പരിശോധിക്കുക.'))
+ const data=kind=='society'?{kind}:kind=='membership'?{kind,tier}:kind=='bill'?{kind}:{kind,d:startDate.value,q:qtyInput.value}
+ if(kind==='society'?S.instantSupplierTest:S.instantCustomerTest)data.testOnly=true
+ box.close()
+ const key=paymentKey()
+ openingCheckout=true;checkoutProgress()
+ try{
+  const a=await api('order',data)
+  if(key!==paymentKey())return
+  if(a.login){S=a;render();return}
+  if(kind==='society'&&a.testActivated&&a.supplierTestMode&&a.society?.tier==='society'){
+   S=a;page='Today';render();scrollTo(0,0);playTone('paid')
+   toast(langText('Test plan activated. No charge.','ടെസ്റ്റ് പ്ലാൻ സജീവമായി. പണം ഈടാക്കിയിട്ടില്ല.'))
+   return
+  }
+  if(a.instantCustomerTest&&a.testPayment?.kind===kind&&a.testPayment.collected===0){
+   S=a;render();playTone('paid')
+   toast(kind==='bill'?langText('Test bill settled. No charge.','ടെസ്റ്റ് ബിൽ അടച്ചു. പണം ഈടാക്കിയിട്ടില്ല.'):langText('Test booking confirmed. No charge.','ടെസ്റ്റ് ബുക്കിങ് പൂർത്തിയായി. പണം ഈടാക്കിയിട്ടില്ല.'))
+   return
+  }
+  if(data.testOnly){await load();return}
+  if(!a.oid||!Number.isFinite(a.amount)||a.amount<=0)throw Error('Checkout unavailable')
+  if(!a.key){
+   if(kind==='society'&&(bundledApp||S.supplierReady!==undefined))throw Error('Supplier payments are not available yet.')
+   modal('Demo checkout',(['single','month'].includes(kind)?milkLabel():'')+`<p>₹${a.amount} · No real money moves.</p><button id=demoUpi class=primary>Simulate UPI</button> <button id=demoCard>Simulate card</button>`)
+   $('demoUpi').onclick=$('demoCard').onclick=()=>finish({oid:a.oid})
+   return
+  }
+  const test=a.key.startsWith('rzp_test_')
+  if(!/^order_[A-Za-z0-9]+$/.test(a.oid)||
+     (kind==='society'&&(a.amount!==100||S.supplierTestMode!==undefined&&test!==S.supplierTestMode))||
+     (kind!=='society'&&!test&&S.supplierTestMode!==undefined))throw Error('Checkout unavailable')
+  await ensureRazorpay()
+  if(key!==paymentKey())return
+  const checkout=new Razorpay({key:a.key,order_id:a.oid,currency:'INR',amount:Math.round(a.amount*100),name:'Milk Drop',
+   description:(test?'Test · ':'')+({society:'Supplier plan',membership:'Customer plan',bill:'Milk bill',single:'Booking fee',month:'Monthly milk booking'})[kind],
+   modal:{ondismiss:()=>{
+    if(activeCheckout!==checkout)return
+    activeCheckout=null;checkoutProgress()
+    toast(langText('Checkout closed. Check any pending payment before retrying.','പേയ്‌മെന്റ് വിൻഡോ അടച്ചു. വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് പണമടവ് പരിശോധിക്കുക.'))
+   }},
+   handler:r=>{
+    if(activeCheckout!==checkout)return
+    activeCheckout=null;checkoutProgress()
+    if(key!==paymentKey()||r.razorpay_order_id!==a.oid||!r.razorpay_payment_id||!r.razorpay_signature){
+     toast(langText('Payment response did not match. Contact support before paying again.','പണമടവ് സ്ഥിരീകരിക്കാനായില്ല. വീണ്ടും പണമടയ്ക്കുന്നതിന് മുമ്പ് സഹായം തേടുക.'));return
+    }
+    finish({oid:a.oid,pid:r.razorpay_payment_id,sig:r.razorpay_signature})
+   }})
+  checkout.on('payment.failed',()=>toast(langText('Payment failed. No booking was confirmed.','പണമടവ് പരാജയപ്പെട്ടു. ബുക്കിങ് സ്ഥിരീകരിച്ചിട്ടില്ല.')))
+  activeCheckout=checkout
+  checkout.open()
+ }catch(e){activeCheckout=null;toast(e.message)}
+ finally{openingCheckout=false;checkoutProgress()}
+}
+async function finish(receipt){
+ if(confirming)return
+ confirming=true;checkoutProgress()
+ box.close()
+ const key=paymentKey()
+ if(receipt.pid)try{sessionStorage.setItem(key,JSON.stringify(receipt))}catch{}
+ try{
+  const result=await api('confirm',receipt)
+  if(result.login){S=result;render();return}
+  if(!result.today)throw Error('Check payment status')
+  clearReceipt(key)
+  if(key===paymentKey()){
+   S=result;render()
+   if(result.locked){toast(langText('Plan inactive. Check your payment status.','പ്ലാൻ സജീവമല്ല. പണമടവ് പരിശോധിക്കുക.'));return}
+   playTone("paid");toast('Saved successfully')
+  }
+ }catch(e){
+  if(e.credited||e.rejected){clearReceipt(key);await load();toast(e.message)}
+  else if(receipt.pid&&paymentKey()===key)paymentRetry(receipt,e.message)
+  else toast(e.message)
+ }finally{confirming=false;checkoutProgress()}
+}
+Object.assign(words,{
+ 'Could not connect. Check your internet connection and try again.':'ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.',
+ 'Check your internet connection and retry.':'ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.',
+ 'Please update Android System WebView.':'Android System WebView അപ്ഡേറ്റ് ചെയ്യുക.'
+})
+if(bundledApp){ S={login:true}; render() }
+load()
+setInterval(()=>{if(!checkoutBusy()&&!cameraTrack&&!box.open&&!S.login&&S.today&&document.visibilityState=='visible'&&document.activeElement===document.body)load()},15000)
+</script></html>

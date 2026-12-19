@@ -1,0 +1,4 @@
+Flask>=3.1,<4
+requests>=2.32,<3
+tzdata
+qrcode[pil]>=7.4,<9
