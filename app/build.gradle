@@ -1,0 +1,72 @@
+plugins { id 'com.android.application' }
+
+def endpoint = providers.gradleProperty("milkDropUrl").getOrElse("").trim()
+if (endpoint && !(endpoint ==~ /https:\/\/[A-Za-z0-9.-]+(:[0-9]{1,5})?\/?/)) {
+    throw new GradleException("Set milkDropUrl to a trusted HTTPS origin, without a path or credentials.")
+}
+def settingsFile = rootProject.file("milkdrop.properties")
+def milkDropConfig = new Properties()
+if (settingsFile.exists()) {
+    settingsFile.withInputStream { milkDropConfig.load(it) }
+}
+def projectRef = milkDropConfig.getProperty("projectRef", "").trim()
+def publicKey = milkDropConfig.getProperty("publishableKey", "").trim()
+def cloud = !projectRef.isEmpty() || !publicKey.isEmpty()
+if (cloud && (!(projectRef ==~ /[a-z0-9]+/) || !(publicKey ==~ /sb_publishable_[A-Za-z0-9_-]+/))) {
+    throw new GradleException("Check projectRef and publishableKey in milkdrop.properties.")
+}
+def cloudApi = cloud ? "https://${projectRef}.supabase.co/functions/v1/milkdrop" : ""
+def localRequested = providers.gradleProperty("milkDropLocal").getOrElse("false").toBoolean()
+def sandbox = providers.gradleProperty("milkDropSandbox").getOrElse("false").toBoolean()
+def demo = localRequested || (!sandbox && !endpoint && !cloud)
+if (sandbox && (demo || endpoint)) throw new GradleException("Select only one Milk Drop backend.")
+def bundled = !endpoint && !demo && !sandbox
+def serverUrl = endpoint ? endpoint.replaceAll('/+$','') + '/' :
+        sandbox ? 'http://127.0.0.1:5051/' :
+        (demo ? 'http://127.0.0.1:5050/' : 'https://appassets.androidplatform.net/')
+def webAssets = tasks.register('bundleMilkDropUi', Sync) {
+    from(rootProject.file('backend/index.html'))
+    into(layout.buildDirectory.dir('generated/milkDropUi'))
+}
+
+android {
+    namespace = 'in.milkdrop.mobile'
+    compileSdk = 37
+    defaultConfig {
+        applicationId = 'in.milkdrop.mobile'
+        minSdk = 26
+        targetSdk = 37
+        versionCode = 7
+        versionName = '1.3.3'
+        buildConfigField 'boolean', 'BUNDLED', bundled.toString()
+        buildConfigField 'String', 'MILKDROP_API', groovy.json.JsonOutput.toJson(cloudApi.toString())
+        buildConfigField 'String', 'PUBLISHABLE_KEY', groovy.json.JsonOutput.toJson(publicKey)
+        buildConfigField 'String', 'SERVER_URL', '"' + serverUrl + '"'
+    }
+    sourceSets.main.assets.srcDir("build/generated/milkDropUi")
+    buildFeatures { buildConfig = true }
+    buildTypes {
+        debug { applicationIdSuffix = sandbox ? '.sandbox' : '.debug' }
+        release { minifyEnabled = false }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+tasks.register('requireReleaseServer') {
+    def configured = !endpoint.isEmpty() || (bundled && cloud)
+    doLast {
+        if (!configured) throw new GradleException("Set milkDropUrl to your deployed HTTPS server before making a release.")
+    }
+}
+tasks.configureEach {
+    if (name == 'preBuild') dependsOn webAssets
+    if (name == 'preReleaseBuild') dependsOn 'requireReleaseServer'
+}
+dependencies {
+    implementation 'androidx.webkit:webkit:1.14.0'
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+}
